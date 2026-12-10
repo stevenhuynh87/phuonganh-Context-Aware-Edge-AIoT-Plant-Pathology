@@ -10,6 +10,8 @@ from typing import Optional
 import pandas as pd
 
 DEFAULT_DATA_ROOT = Path("datasets/eth")
+CAMERA_TIMEZONE = "UTC+02:00"
+UTC_TIMEZONE = "UTC"
 
 
 def _sha256(path: Path) -> str:
@@ -29,16 +31,13 @@ def _select_leaf_rds(root: Path) -> Path:
     existing = [path for path in candidates if path.is_file()]
     if not existing:
         raise FileNotFoundError(
-            "Không tìm thấy data_leaf.rds. Cần có file tại một trong các vị trí: "
-            "datasets/eth/processed/res/dataset_2023/data_leaf.rds hoặc "
-            "datasets/eth/processed/res/dataset_2024/data_leaf.rds."
+            f"data_leaf.rds not found. Checked: {candidates[0]} and {candidates[1]}"
         )
 
     if len(existing) > 1 and _sha256(existing[0]) != _sha256(existing[1]):
         warnings.warn(
-            "Hai file data_leaf.rds trong dataset_2023 và dataset_2024 khác nhau. "
-            "Để tránh đếm trùng, hiện chỉ đọc bản dataset_2023; cần kiểm tra nguồn "
-            "dữ liệu trước khi gộp hai bản.",
+            "The two data_leaf.rds files differ. Using dataset_2023 only. "
+            "Check both files before combining them.",
             RuntimeWarning,
             stacklevel=2,
         )
@@ -51,16 +50,16 @@ def _read_leaf_table(root: Path) -> pd.DataFrame:
         import pyreadr
     except ImportError as exc:
         raise ImportError(
-            "Để Python đọc file .rds, hãy mở Terminal trong VS Code (không phải R Console) "
-            "và chạy: python -m pip install pyreadr"
+            "Reading RDS files requires pyreadr. "
+            "Install it with: python -m pip install pyreadr"
         ) from exc
 
     result = pyreadr.read_r(str(rds_path))
     if not result:
-        raise ValueError(f"Không đọc được bảng dữ liệu từ {rds_path}")
+        raise ValueError(f"No table found in {rds_path}")
     table = next(iter(result.values()))
     if not isinstance(table, pd.DataFrame):
-        raise TypeError(f"Nội dung {rds_path} không phải bảng data.frame/tibble")
+        raise TypeError(f"Expected a data.frame or tibble in {rds_path}")
     return table.copy()
 
 
@@ -80,6 +79,36 @@ def _parse_naive_datetime(values: pd.Series) -> pd.Series:
             text.loc[date_only], format="%Y-%m-%d", errors="coerce"
         )
     return parsed
+
+
+def parse_camera_local_timestamps_from_file_id(
+    file_ids: pd.Series,
+    source_tz: str = CAMERA_TIMEZONE,
+) -> pd.Series:
+    """Parse camera clock times from file_id YYYYMMDD_HHMMSS prefixes.
+
+    Localizes parsed wall times to ``source_tz`` (default fixed ``UTC+02:00``)
+    and raises on missing, malformed, invalid, ambiguous, or nonexistent clock times.
+    """
+    if file_ids.empty:
+        return pd.Series(pd.DatetimeIndex([], tz=source_tz), index=file_ids.index)
+
+    raw = file_ids.astype("string")
+    if raw.isna().any():
+        raise ValueError("Missing file_id in leaf records.")
+
+    trimmed = raw.str.strip()
+    prefix = trimmed.str.slice(0, 15)
+    valid = (trimmed.str.len() >= 15) & prefix.str.fullmatch(r"\d{8}_\d{6}", na=False)
+    if not valid.all():
+        bad = raw.loc[~valid].head(5).tolist()
+        raise ValueError(f"file_id prefix does not match YYYYMMDD_HHMMSS: {bad}")
+
+    naive = pd.to_datetime(prefix, format="%Y%m%d_%H%M%S", errors="coerce")
+    if naive.isna().any():
+        raise ValueError("Invalid date/time values in file_id prefix.")
+
+    return naive.dt.tz_localize(source_tz, ambiguous="raise", nonexistent="raise")
 
 
 def _make_image_path(root: Path, leaf_uid: object, file_id: object) -> object:
@@ -126,18 +155,17 @@ def build_index(root: str | Path = DEFAULT_DATA_ROOT) -> pd.DataFrame:
     missing_leaf = required_leaf_columns - set(leaf.columns)
     if missing_leaf:
         raise ValueError(
-            f"data_leaf.rds thiếu cột bắt buộc: {sorted(missing_leaf)}. "
-            "Kiểm tra đúng file data_leaf.rds đã chọn."
+            f"data_leaf.rds is missing required columns: {sorted(missing_leaf)}"
         )
 
     design_path = data_root / "meta" / "experimental_design.csv"
     if not design_path.is_file():
-        raise FileNotFoundError(f"Không tìm thấy metadata: {design_path}")
+        raise FileNotFoundError(f"Metadata file not found: {design_path}")
     design = pd.read_csv(design_path)
     if "plot_UID" not in design.columns:
-        raise ValueError("experimental_design.csv thiếu cột plot_UID")
+        raise ValueError("experimental_design.csv is missing plot_UID")
     if design["plot_UID"].duplicated().any():
-        raise ValueError("experimental_design.csv có plot_UID trùng; chưa thể ghép an toàn")
+        raise ValueError("Duplicate plot_UID values in experimental_design.csv")
 
     meta_cols = [
         col
@@ -157,7 +185,7 @@ def build_index(root: str | Path = DEFAULT_DATA_ROOT) -> pd.DataFrame:
         heading = pd.read_csv(heading_path)
         if {"plot_UID", "hd"}.issubset(heading.columns):
             if heading["plot_UID"].duplicated().any():
-                raise ValueError("heading_date.csv có plot_UID trùng; chưa thể ghép an toàn")
+                raise ValueError("Duplicate plot_UID values in heading_date.csv")
             index = index.merge(
                 heading[["plot_UID", "hd"]].rename(columns={"hd": "heading_date"}),
                 on="plot_UID",
@@ -166,9 +194,11 @@ def build_index(root: str | Path = DEFAULT_DATA_ROOT) -> pd.DataFrame:
             )
             index["heading_date"] = pd.to_datetime(index["heading_date"], errors="coerce")
 
-    # The timestamps shown in the R table are explicitly UTC.
-    parsed_time = _parse_naive_datetime(index["timestamp"])
-    index["date_time"] = parsed_time.dt.tz_localize("UTC")
+    # Retain the unmodified RDS timestamp as date_time_raw. Parse the camera
+    # wall clock from file_id (fixed UTC+02:00) and derive date_time_utc in UTC.
+    index["date_time_raw"] = index["timestamp"]
+    index["date_time"] = parse_camera_local_timestamps_from_file_id(index["file_id"])
+    index["date_time_utc"] = index["date_time"].dt.tz_convert(UTC_TIMEZONE)
 
     index["leaf_id"] = index["leaf_UID"].astype("string")
     index["sequence_id"] = index["leaf_UID"].astype("string")
@@ -221,8 +251,9 @@ def build_index(root: str | Path = DEFAULT_DATA_ROOT) -> pd.DataFrame:
     # Select the index fields and real measurements used for auditing.
     leading = [
         "leaf_id", "sequence_id", "plot_UID", "plot", "genotype", "season",
-        "date_time", "file_id", "image_path", "image_exists", "mask_path",
-        "mask_exists", "severity", "pathogens", "heading_date", "damage_ratio",
+        "date_time", "date_time_utc", "date_time_raw", "file_id", "image_path",
+        "image_exists", "mask_path", "mask_exists", "severity", "pathogens",
+        "heading_date", "damage_ratio",
     ]
     measurement_cols = [
         "leaf_nr", "la_tot", "la_damaged", "la_healthy", "la_insect",
@@ -230,7 +261,7 @@ def build_index(root: str | Path = DEFAULT_DATA_ROOT) -> pd.DataFrame:
     ]
     output_cols = [col for col in leading + measurement_cols if col in index.columns]
     output = index[output_cols].copy()
-    output = output.sort_values(["sequence_id", "date_time"], na_position="last").reset_index(drop=True)
+    output = output.sort_values(["sequence_id", "date_time_utc"], na_position="last").reset_index(drop=True)
     return output
 
 
@@ -239,7 +270,7 @@ def count_sequences(index: pd.DataFrame) -> dict:
     required = {"sequence_id", "image_path"}
     missing = required - set(index.columns)
     if missing:
-        raise ValueError(f"Index thiếu cột bắt buộc: {sorted(missing)}")
+        raise ValueError(f"Index is missing required columns: {sorted(missing)}")
     return {
         "total_sequences": int(index["sequence_id"].nunique(dropna=True)),
         "total_images": int(index["image_path"].dropna().nunique()),
@@ -251,10 +282,16 @@ def audit_eth_dataset(
     min_weather_coverage_pct: Optional[float] = None,
     min_sequences: int = 100,
 ) -> dict:
-    """Report counts and weather timestamp coverage.
+    """Report sequence/image counts and legacy timestamp-only observation-hour coverage.
 
-    K2 pass/fail requires an explicitly supplied coverage threshold.
+    Retains ``min_weather_coverage_pct`` and ``min_sequences`` for backward
+    compatibility, but always returns ``None`` for ``k2_weather_met`` and
+    ``k2_sequences_met`` because this legacy check does not evaluate complete K2
+    criteria (full sequence-interval weather availability/provenance and
+    verified per-pathogen sequence counts; total sequences != sequences per
+    pathogen).
     """
+    _ = (min_weather_coverage_pct, min_sequences)
     data_root = Path(data_dir)
     index = build_index(data_root)
     counts = count_sequences(index)
@@ -264,9 +301,9 @@ def audit_eth_dataset(
     if weather_path.is_file() and not index.empty:
         weather = pd.read_csv(weather_path)
         if "timestamp" not in weather.columns:
-            raise ValueError("weather_covariates.csv thiếu cột timestamp")
+            raise ValueError("weather_covariates.csv is missing timestamp")
         weather_times = _parse_naive_datetime(weather["timestamp"]).dropna()
-        observation_times = pd.to_datetime(index["date_time"], errors="coerce", utc=True)
+        observation_times = pd.to_datetime(index["date_time_utc"], errors="coerce", utc=True)
         observation_times = observation_times.dt.tz_convert(None)
         observation_hours = observation_times.dt.floor("h")
         weather_hours = set(weather_times.dt.floor("h"))
@@ -279,12 +316,14 @@ def audit_eth_dataset(
         "total_sequences": counts["total_sequences"],
         "total_images": counts["total_images"],
         "weather_coverage_pct": coverage_pct,
-        "k2_weather_met": (
-            None
-            if coverage_pct is None or min_weather_coverage_pct is None
-            else coverage_pct >= min_weather_coverage_pct
+        "weather_coverage_metric": "legacy_timestamp_only_observation_hour",
+        "k2_weather_met": None,
+        "k2_sequences_met": None,
+        "k2_evaluation_status": (
+            "not_evaluated: legacy audit checks timestamp-only observation-hour "
+            "coverage and total sequence count, not complete K2 weather or "
+            "per-pathogen sequence criteria"
         ),
-        "k2_sequences_met": counts["total_sequences"] >= min_sequences,
     }
 
 

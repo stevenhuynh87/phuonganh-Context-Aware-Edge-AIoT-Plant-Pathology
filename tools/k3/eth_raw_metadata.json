@@ -1,0 +1,250 @@
+{
+  "source_share": "https://libdrive.ethz.ch/index.php/s/Agn94FpGxtKyLkd",
+  "target_leaf_uid": "ESWW0070020_1",
+  "year": 2023,
+  "all_year_folders_listed": 31,
+  "folders": [
+    {
+      "folder": "/public.php/webdav/raw/2023/20230525/",
+      "file_count": 113,
+      "target_count": 1
+    },
+    {
+      "folder": "/public.php/webdav/raw/2023/20230526/",
+      "file_count": 167,
+      "target_count": 0
+    },
+    {
+      "folder": "/public.php/webdav/raw/2023/20230527_1/",
+      "file_count": 165,
+      "target_count": 1
+    },
+    {
+      "folder": "/public.php/webdav/raw/2023/20230527_2/",
+      "file_count": 175,
+      "target_count": 1
+    },
+    {
+      "folder": "/public.php/webdav/raw/2023/20230529/",
+      "file_count": 174,
+      "target_count": 1
+    },
+    {
+      "folder": "/public.php/webdav/raw/2023/20230530/",
+      "file_count": 177,
+      "target_count": 1
+    },
+    {
+      "folder": "/public.php/webdav/raw/2023/20230531_1/",
+      "file_count": 176,
+      "target_count": 1
+    },
+    {
+      "folder": "/public.php/webdav/raw/2023/20230531_2/",
+      "file_count": 168,
+      "target_count": 1
+    },
+    {
+      "folder": "/public.php/webdav/raw/2023/20230601/",
+      "file_count": 174,
+      "target_count": 1
+    },
+    {
+      "folder": "/public.php/webdav/raw/2023/20230602/",
+      "file_count": 172,
+      "target_count": 1
+    },
+    {
+      "folder": "/public.php/webdav/raw/2023/20230603/",
+      "file_count": 170,
+      "target_count": 1
+    },
+    {
+      "folder": "/public.php/webdav/raw/2023/20230604/",
+      "file_count": 173,
+      "target_count": 1
+    },
+    {
+      "folder": "/public.php/webdav/raw/2023/20230606/",
+      "file_count": 209,
+      "target_count": 1
+    },
+    {
+      "folder": "/public.php/webdav/raw/2023/20230607/",
+      "file_count": 173,
+      "target_count": 1
+    },
+    {
+      "folder": "/public.php/webdav/raw/2023/20230608/",
+      "file_count": 339,
+      "target_count": 1
+    },
+    {
+      "folder": "/public.php/webdav/raw/2023/20230609/",
+      "file_count": 180,
+      "target_count": 0
+    },
+    {
+      "folder": "/public.php/webdav/raw/2023/20230610/",
+      "file_count": 140,
+      "target_count": 0
+    },
+    {
+      "folder": "/public.php/webdav/raw/2023/20230612/",
+      "file_count": 178,
+      "target_count": 0
+    },
+    {
+      "folder": "/public.php/webdav/raw/2023/20230613/",
+      "file_count": 245,
+      "target_count": 0
+    },
+    {
+      "folder": "/public.php/webdav/raw/2023/20230614/",
+      "file_count": 177,
+      "target_count": 0
+    },
+    {
+      "folder": "/public.php/webdav/raw/2023/20230615/",
+      "file_count": 174,
+      "target_count": 0
+    },
+    {
+      "folder": "/public.php/webdav/raw/2023/20230616/",
+      "file_count": 170,
+      "target_count": 0
+    },
+    {
+      "folder": "/public.php/webdav/raw/2023/20230618/",
+      "file_count": 148,
+      "target_count": 0
+    },
+    {
+      "folder": "/public.php/webdav/raw/2023/20230619/",
+      "file_count": 165,
+      "target_count": 0
+    },
+    {
+      "folder": "/public.php/webdav/raw/2023/20230620/",
+      "file_count": 198,
+      "target_count": 0
+    },
+    {
+      "folder": "/public.php/webdav/raw/2023/20230621/",
+      "file_count": 186,
+      "target_count": 0
+    },
+    {
+      "folder": "/public.php/webdav/raw/2023/20230622/",
+      "file_count": 172,
+      "target_count": 0
+    },
+    {
+      "folder": "/public.php/webdav/raw/2023/20230623/",
+      "file_count": 172,
+      "target_count": 0
+    },
+    {
+      "folder": "/public.php/webdav/raw/2023/20230626/",
+      "file_count": 160,
+      "target_count": 0
+    },
+    {
+      "folder": "/public.php/webdav/raw/2023/20230627/",
+      "file_count": 144,
+      "target_count": 0
+    },
+    {
+      "folder": "/public.php/webdav/raw/2023/20230628/",
+      "file_count": 124,
+      "target_count": 0
+    }
+  ],
+  "files": [
+    {
+      "href": "/public.php/webdav/raw/2023/20230525/20230525_172420_ESWW0070020_1.JPG",
+      "bytes": "14056119",
+      "etag": "\"8a9f0a3ec4002662a619099c98213aa8\"",
+      "directory": false
+    },
+    {
+      "href": "/public.php/webdav/raw/2023/20230527_1/20230527_102010_ESWW0070020_1.JPG",
+      "bytes": "16630267",
+      "etag": "\"0093cf7efc051af66130fddd6e55ae05\"",
+      "directory": false
+    },
+    {
+      "href": "/public.php/webdav/raw/2023/20230527_2/20230527_164909_ESWW0070020_1.JPG",
+      "bytes": "18447908",
+      "etag": "\"7cb4f5445ee92e8e6feef227efd8c64d\"",
+      "directory": false
+    },
+    {
+      "href": "/public.php/webdav/raw/2023/20230529/20230529_122541_ESWW0070020_1.JPG",
+      "bytes": "18251812",
+      "etag": "\"a11178ecbb05aa4fba0e93aef6137e92\"",
+      "directory": false
+    },
+    {
+      "href": "/public.php/webdav/raw/2023/20230530/20230530_122548_ESWW0070020_1.JPG",
+      "bytes": "18561374",
+      "etag": "\"0882cb00fb05b335b9a9d26a5418ebd8\"",
+      "directory": false
+    },
+    {
+      "href": "/public.php/webdav/raw/2023/20230531_1/20230531_094332_ESWW0070020_1.JPG",
+      "bytes": "18948133",
+      "etag": "\"db1d0a098eaeef70ae7a7809535c0a40\"",
+      "directory": false
+    },
+    {
+      "href": "/public.php/webdav/raw/2023/20230531_2/20230531_164152_ESWW0070020_1.JPG",
+      "bytes": "15712511",
+      "etag": "\"e5106985ccb9086b72435c7a9128f17b\"",
+      "directory": false
+    },
+    {
+      "href": "/public.php/webdav/raw/2023/20230601/20230601_155601_ESWW0070020_1.JPG",
+      "bytes": "37230898",
+      "etag": "\"62c8eff49557975e1ab43de95c283b4b\"",
+      "directory": false
+    },
+    {
+      "href": "/public.php/webdav/raw/2023/20230602/20230602_104754_ESWW0070020_1.JPG",
+      "bytes": "17585647",
+      "etag": "\"deac255525d20da58d9daf4378840532\"",
+      "directory": false
+    },
+    {
+      "href": "/public.php/webdav/raw/2023/20230603/20230603_105040_ESWW0070020_1.JPG",
+      "bytes": "16559423",
+      "etag": "\"b8f87a405467ec62a83cbdccac64de05\"",
+      "directory": false
+    },
+    {
+      "href": "/public.php/webdav/raw/2023/20230604/20230604_132542_ESWW0070020_1.JPG",
+      "bytes": "17593590",
+      "etag": "\"2c61352c055e398ff9062e5d67fc559c\"",
+      "directory": false
+    },
+    {
+      "href": "/public.php/webdav/raw/2023/20230606/20230606_084622_ESWW0070020_1.JPG",
+      "bytes": "18823893",
+      "etag": "\"b55584f0f3c85b2226d0a954ed5ef812\"",
+      "directory": false
+    },
+    {
+      "href": "/public.php/webdav/raw/2023/20230607/20230607_162917_ESWW0070020_1.JPG",
+      "bytes": "18321819",
+      "etag": "\"c04dda7bd484ef4adfcf1b8fa2f123ac\"",
+      "directory": false
+    },
+    {
+      "href": "/public.php/webdav/raw/2023/20230608/20230608_162957_ESWW0070020_1.JPG",
+      "bytes": "15868549",
+      "etag": "\"113ea6aea89a061ab906f214dc5d4f65\"",
+      "directory": false
+    }
+  ],
+  "total_bytes": 262591943
+}

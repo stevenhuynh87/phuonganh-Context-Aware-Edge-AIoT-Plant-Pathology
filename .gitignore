@@ -5,3 +5,13 @@
 __pycache__/
 *.py[cod]
 .pytest_cache/
+
+# Local virtual environment
+/.venv/
+
+# K3 runtime artifacts
+/tools/k3/raw/
+/tools/k3/models/
+/tools/k3/Output*/
+/tools/k3/runs/
+/tools/k3/*.zip
