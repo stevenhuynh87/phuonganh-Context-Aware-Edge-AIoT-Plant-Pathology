@@ -1,0 +1,12 @@
+# Direct Python dependencies for ETH metadata, weather, and test modules.
+# Clean install verified on 2026-12-04 in a fresh Windows PowerShell venv (Python 3.14.6):
+# `pip install -r requirements.txt` succeeded and `pip check` reported no broken requirements.
+# Note: Pins direct dependencies only (not a full transitive lockfile).
+# Excludes:
+# - Pillow (not imported by current repository modules).
+# - Separate SYMPATHIQUE pipeline dependencies (torch, ultralytics, leaf-toolkit);
+#   see README.md and docs/k3_run_plan.md.
+numpy==2.5.4
+pandas==3.0.6
+pyreadr==0.5.7
+pytest==9.1.1

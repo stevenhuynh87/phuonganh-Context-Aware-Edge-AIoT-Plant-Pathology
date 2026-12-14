@@ -1,14 +1,19 @@
 # ETH Dataset Audit — S01
 
 **Project:** Context-Aware Edge AIoT Plant Pathology: Fusing Morphological Vision with Microclimatic Environmental Dynamics
-**Audit snapshot:** 2026-10-18
-**Status:** Plan B in use; data/code checks partly verified; K2 pathogen-count condition unresolved; K3 not met on the current local machine.
+**Audit date:** 2026-10-18
+**Last updated:** 2026-12-10
+**Status:** S01 conditionally closed per supervisor with limited local metadata and one aligned sample; separately, one 2023 raw sequence (`ESWW0070020_1`) completed through tracking on Google Colab (Option A) across two checkpointed runs (full-dataset download and school-machine Option B remain pending); weather timestamps handled on the UTC working basis with start-labelled hours (`data/weather.py` verified at 12,073 UTC rows; physical station clock provenance still unconfirmed); K2 pathogen-count condition unresolved; K3 remains not met on the current local machine.
+
+**Author correspondence updates (2026-12-01 and 2026-12-03).** These updates use two replies from Jonas Anderegg under the subject `"AW: Question About Timezone in ETH Wheat Leaf Dataset Weather Metadata"`: (1) received 2026-12-01 at 03:01:44 Vietnam time (2026-11-30 at 20:01:44 UTC), confirming fixed `UTC+02:00` image timestamps, alignment-failure exclusions, plot-level treatments, and single-maintainer status; and (2) received 2026-12-03 at 14:14:44 Vietnam time (2026-12-03 at 07:14:44 UTC), confirming weather is logged each minute and hourly aggregates are labelled at the beginning of the averaging interval, not the end. Original emails remain in the research correspondence. See the [2 December decision log entry](decision_log.md#2026-12-02-author-reply-on-missing-series-and-timestamps) and the [3 December decision log entry](decision_log.md#2026-12-03-start-labelled-weather-hours-and-pre-pr-documentation-updates).
 
 ## 1. Scope and download decision
 
-The full ETH dataset was **not** downloaded locally. The local `datasets/eth/` directory contains 39 files totalling approximately **0.187 GB** at the time of measurement. The C: drive had approximately **2.23 GB free** in the latest check. Online inventory previously observed in the ETH repository showed approximately 223.9 GB under `raw/`, 88.4 GB under `processed/reg/`, and 63.3 GB under `processed/ts/` (remote folder-size listings, not local usage).
+The full ETH dataset was **not** downloaded locally. The local `datasets/eth/` directory contains 39 files totalling approximately **0.187 GB** at the time of measurement. On 2026-12-03, `shutil.disk_usage` measured **26,269,990,912 bytes (~26.27 GB)** free on the `C:` drive (a fluctuating local snapshot; the earlier ~2.23 GB figure is historical). Online inventory previously observed in the ETH repository showed approximately 223.9 GB under `raw/`, 88.4 GB under `processed/reg/`, and 63.3 GB under `processed/ts/` (remote folder-size listings, not local usage).
 
-**Plan B:** retain metadata CSVs and RDS tables, and use one selectively available aligned image/mask sample for smoke testing. Do not attempt a full raw-data download or regenerate the entire processing pipeline on this machine without more storage and an appropriate compute environment.
+**Current local working scope:** retain metadata CSVs and RDS tables plus one selectively available aligned image/mask sample (`ESWW0070020_1`) for smoke testing, while full-dataset downloads and full-dataset pipeline runs remain pending. School-machine Option B is not approved (see [k3_run_plan.md](k3_run_plan.md)). Separately, a single-sequence raw pipeline test (`ESWW0070020_1`) was completed on Google Colab under Option A (see Section 4 and [k3_execution_report.md](k3_execution_report.md)). Full raw-data downloads and full-dataset regeneration remain deferred until approved storage and compute resources are available.
+
+In his 1 December reply, Jonas identified himself as the dataset's only maintainer and stated that the deposited version had received no updates since publication.
 
 ## 2. Locally inspected data
 
@@ -16,7 +21,7 @@ The full ETH dataset was **not** downloaded locally. The local `datasets/eth/` d
 
 - `meta/experimental_design.csv`: 544 rows × 16 columns; includes `plot_UID`, `treatment`, `genotype_name`, `harvest_year`, `fungicide_treatment`, and `inoculation_treatment`. It has treatment/genotype/year metadata but no direct pathogen-label column.
 - `meta/heading_date.csv`: 336 rows × 2 columns; 336 unique `plot_UID`; 19 missing heading-date values in the earlier inspection.
-- `meta/weather_covariates.csv`: 12,073 rows × 3 columns. The loader uses 11,570 timestamped hourly records and excludes 503 date-only summary rows. No missing values were observed in hourly `T` or `RH`. Timestamp range observed: 2022-11-08 15:00 to 2024-07-19 14:00. The timezone for the weather timestamps is not explicitly established by the CSV.
+- `meta/weather_covariates.csv`: 12,073 rows × 3 columns (`timestamp`, `mean_tmp`, `mean_rh`) spanning 2022-11-08 15:00 to 2024-07-19 14:00 (11,570 explicit-time rows plus 503 date-only midnight rows). The earlier legacy loader read only the 11,570 explicit-time rows; `data/weather.py` now returns all 12,073 UTC start-labelled hourly records (`(12073, 3)`, missing T/RH: `0 / 0`, rejecting malformed, off-hour, or duplicate UTC timestamps) while leaving the original CSV unchanged. Section 7 documents the UTC working basis, start-of-interval labelling, reconciliation scope, and recorded source discrepancies.
 
 ### RDS tables
 
@@ -26,35 +31,40 @@ The full ETH dataset was **not** downloaded locally. The local `datasets/eth/` d
 
 ## 3. Index and local image/mask verification
 
-Latest command:
+Latest module checks (verified 2026-12-04 on the working tree):
 
 ```powershell
-python -m data.eth_index
+python -B -m data.eth_index
+python -B -m data.weather
 ```
 
-Observed result:
+Observed results:
 
-- Index shape: **11,768 rows × 26 columns**.
+- Index shape (`data.eth_index`): **11,768 rows × 28 columns**. The two added columns, `date_time_raw` and `date_time_utc`, preserve the original RDS timestamp and store the image time converted to UTC.
 - Unique sequences: **1,029**.
 - Unique indexed image paths / `file_id` rows: **11,768**. These are index references, **not** evidence that 11,768 image files are physically present locally.
 - Local aligned JPGs found by index: **14 / 11,768**.
-- Local piecewise masks found by index: **14 / 11,768**.
+- Local piecewise masks found by index: **14 / 11,768** (`severity` and `pathogens` remain missing intentionally).
+- Weather loader (`data.weather`): **(12,073, 3)** with UTC-aware start-labelled hourly timestamps; missing `T` / `RH`: **0 / 0**.
 
 For sample `ESWW0070020_1`, 14 crop JPGs and 14 PNG masks were present; all 14 basenames matched, with no unmatched files on either side in this sample. First inspected image size: 8192 × 2048; first inspected mask size: 4999 × 791.
 
-Latest test command:
+Current verified test runs (2026-12-04 working tree):
 
 ```powershell
-python -m pytest -q
+python -B -m pytest -q -p no:cacheprovider
 ```
 
-Result: **4 passed in 4.25s**.
+- Local system environment (Windows PowerShell, Python 3.14.6, local ETH metadata present): **30 passed in 6.50s**.
+- Fresh isolated `.venv` (`Python 3.14.6`; `pip install -r requirements.txt` succeeded; `pip check`: `No broken requirements found`): **30 passed in 4.23s** with local ETH metadata present.
+- Fresh isolated `.venv` on a source-only snapshot (`data/` and `tests/` copied unchanged without `datasets/`; not a fresh Git clone): **26 passed, 4 skipped in 2.24s** (3 index tests require local RDS/design; 1 loader test requires local weather CSV; 0 failed, 0 deselected).
+- Earlier dated run (2026-12-03, prior to the weather-loader and test updates): **20 passed in 3.75s**.
 
 ## 4. Author toolkit smoke test and full pipeline feasibility
 
 Author repository: <https://github.com/and-jonas/sympathique-wheat>
 
-A read-only `LeafDataset` smoke test using the author’s `DatasetTools/LeafImageSeries.py` was run on the sample `ESWW0070020_1`:
+The SYMPATHIQUE `LeafDataset` loader (`DatasetTools/LeafImageSeries.py`) was tested on `ESWW0070020_1`.
 
 - Images loaded: 14.
 - Masks loaded: 14/14.
@@ -72,13 +82,19 @@ The end-to-end pipeline was **not run** because required inputs are missing in t
 - `05_align_msk.py` requires segmentation/detection predictions and registration outputs.
 - `06_track.py` expects aligned masks, registered result images, and keypoints under an `Output/` structure that was not present in the toolkit clone.
 
-Do not install the full environment or run these scripts over a full dataset on this machine until storage and model/input availability are resolved. The smoke test is the completed toolkit check for S01; the full pipeline is **blocked**, not passed.
+On the current local machine, full environment installation and full-dataset execution remain deferred until storage, model weights, and raw inputs are available; locally, the smoke test is the completed toolkit check and the full pipeline remains **blocked**, not passed. See [k3_run_plan.md](k3_run_plan.md) for the historical 2026-12-04 preflight plan and local path/dependency blockers.
+
+**Colab single-sequence raw pipeline test (2026-12-09).** On Google Colab (`Tesla T4`, `15,360 MiB` VRAM), 14 raw images of `ESWW0070020_1` were processed through the five applicable 2023 stages (`02_crop` is skipped for 2023) via an external runner with runtime compatibility adapters and crop/distance fixes (original author files untouched). Stages `01_detect`, `03_align_img`, `04_predict`, and `05_align_msk` finished in `20261209T153150502617Z_cropfix` (`1,552.78 s`); `06_track` finished in `20261209T164557842324Z_retry06_distance` (`210.31 s`) using verified outputs from the source run. The run generated 14 leaf-data files and 10 lesion-data files (10 frames with `>=1` detected lesion), passed final validation, and verified checksums across 256 files. Full telemetry, corrections, and archive checksums are in [k3_execution_report.md](k3_execution_report.md).
 
 ## 5. Sequence-count discrepancy
 
-The paper reports **1,032 image sequences and 12,520 RGB images**. Current local derived counts are **1,029 unique `leaf_UID` sequences** and 11,768 rows/unique `file_id` values in the leaf RDS index. Remote directory inventories previously observed 1,029 folders under `processed/ts/` and 1,031 under `processed/reg/`.
+The paper reports **1,032 image sequences and 12,520 RGB images**. Current local derived counts are **1,029 unique `leaf_UID` sequences** and 11,768 rows/unique `file_id` values in the leaf RDS index. Remote directory inventories previously observed 1,029 folders under `processed/ts/` and 1,031 under `processed/reg/`. Separately, the lesion-growth study (A2, Anderegg et al., <https://doi.org/10.1094/PHYTO-05-25-0187-R>) analyzed a selected subset of **392 STB leaves**; no manifest establishes the exact subset mapping across the 392 A2 leaves, the 1,032 imaged sequences, the 1,031 registered folders, and the 1,029 local RDS `leaf_UID` sequences.
 
-These counts do not match and have not been reconciled. Keep the observed counts as-is; do not hard-code the published total into code or tests. A full reconciliation would require comparing sequence/file identifiers against an authoritative manifest or obtaining clarification from the data authors.
+Jonas explained that failed image alignment leaves no output in `processed/ts`, no tracked lesions and no entries in `data_leaf.rds` for the affected series. The reply gives no missing-series IDs or manifest, so the counts of 1,032, 1,031 and 1,029 still need reconciliation by identifier. The difference between 12,520 published RGB images and 11,768 RDS image records also remains unreconciled.
+
+Jonas suggested interpreting the missing series as missing at random. This is his interpretation of the alignment failures. The project has not tested the missingness mechanism.
+
+The four singleton groups listed in Section 7 are present in `data_leaf.rds`. Each has one timestamp and is excluded from interval coverage for that reason. The email does not identify them as the missing series.
 
 ## 6. Symptom markers, treatments, and pathogen-label limitation
 
@@ -104,61 +120,93 @@ After joining one row per sequence to `experimental_design.csv`, treatment group
 
 The local CSV treatment labels are not themselves pathogen diagnoses. The paper describes the experimental design in terms of combinations of inoculation and fungicide treatment and also reports natural infection and mixed infections. Therefore, the K2 requirement of at least 100 sequences **per pathogen** cannot yet be certified from these treatment and marker counts.
 
-A grouped summary by overall / season / genotype was exported locally to `docs/sequence_counts_by_group.csv`. Its disease columns are marker counts, not pathogen-class counts. Sequence totals by season are 385 (2023) and 644 (2024), summing to 1,029. Do not present the marker columns as authoritative disease classes.
+Jonas confirmed that treatments were applied to whole experimental plots, covering all leaves and images from each plot, with plot identifiers of the form `ESWW00XXXXX`. He referred to the [treatment and isolate paper](https://doi.org/10.34133/plantphenomics.0053) for the fungicide and inoculation-time combinations. Note the experimental difference between those two sources: `plantphenomics.0053` describes field trials in **2021–2022** inoculated with a **6-strain** mixture in the first inoculation and a **9-strain** mixture in the second inoculation, whereas the **ETH 2023–2024** dataset paper (A1) and lesion-growth study (A2) report a **10-strain** mixture. The reply did not include a file with verified pathogen labels for individual leaves or sequences. Per-leaf or per-sequence pathogen ground truth cannot be inferred from plot treatment assignments or automated symptom markers; see the proposed annotation protocol in [label_definition.md](label_definition.md).
 
-## 7. Weather-coverage estimate (provisional)
+The Methods section of the [ETH dataset paper](https://doi.org/10.1038/s41597-026-06567-y) defines the four plot treatments for the 2023 and 2024 harvests. The table matches those definitions to the `trt` and `inoculation_treatment` fields in `experimental_design.csv`. Counts are distinct `leaf_UID` values from `data_leaf.rds`, grouped by harvest year and treatment after joining on `plot_UID`.
 
-A script compared hourly timestamps within each sequence’s first-to-last observation window against the hourly weather records. The calculation was repeated under two assumptions: (A) weather timestamps are UTC; (B) weather timestamps are `Europe/Zurich` local time converted to UTC.
+| `trt` | `inoculation_treatment` | Plot treatment | 2023 sequences | 2024 sequences | Total |
+|---|---|---|---:|---:|---:|
+| `FI2` | `Inoculation` | Fungicide, then late inoculation | 100 | 158 | 258 |
+| `0FI1` | `Inoculation1` | Early inoculation without fungicide | 217 | 367 | 584 |
+| `F0I` | `No_Inoculation` | Fungicide without artificial inoculation | 30 | 89 | 119 |
+| `0F0I` | `No_Inoculation` | Untreated control | 38 | 30 | 68 |
+| **Total** | | | **385** | **644** | **1,029** |
 
-Both assumptions returned the same observed figures:
+All 11,768 image records matched exactly one design plot. The separate `treatment` field uses different codes. All 108 plots with `treatment = 0F0I` had `trt = 0FI1`. In 2024, the 104 plots with `treatment = 0` comprised 22 with `trt = 0FI1` and 82 with `trt = 0F0I`. The meaning of `treatment` in these cases still needs clarification.
 
-- Expected sequence-hours: **337,822**.
-- Covered sequence-hours: **323,582**.
-- Overall coverage: **95.78%**.
-- Sequences evaluated: **1,025**.
-- Evaluated sequences with coverage ≥90%: **1,025 / 1,025**.
-- Median per-sequence coverage: **95.78%**; minimum: **94.87%**.
-- Two weather timestamps were excluded as ambiguous/nonexistent when parsing the Europe/Zurich local-time assumption.
-- Four of the 1,029 sequences were not included in the hourly-window calculation because they did not yield a valid interval under the script’s minimum-span rule; row-level causes have not yet been reconciled.
+A grouped summary by overall / season / genotype was exported locally to `docs/sequence_counts_by_group.csv`. Its disease columns are marker counts, not pathogen-class counts. Sequence totals by season are 385 (2023) and 644 (2024), summing to 1,029. The marker columns are not authoritative disease classes.
 
-This is a useful **provisional estimate** that exceeds the 90% threshold under both tested assumptions. However, the source CSV does not establish the weather timezone, and the exact relationship between weather rows and the study’s intended “sequence time” denominator has not been confirmed with the authors. Do not mark the entire K2 gate as passed solely on this estimate.
+## 7. Weather coverage from the published hourly covariates
+
+**Coverage method (2026-11-23, clarified 2026-12-03).** The leaf table, `datasets/eth/processed/res/dataset_2023/data_leaf.rds`, contains 11,768 image records and 1,029 distinct `leaf_UID` values across 2023 and 2024. The weather series comes from `datasets/eth/meta/weather_covariates.csv` (columns `timestamp`, `mean_tmp` and `mean_rh`). Group camera times by `leaf_UID`. For leaves with at least two distinct times, the original metric counts whole UTC hour labels from `ceil(first)` through `floor(last)`, inclusive (`337,822` sequence-hour slots across 1,025 eligible sequences). Coverage is the fraction of these sequence-hour labels with both temperature and relative humidity; a shared station hour counts once for each eligible leaf. Because hourly aggregates are start-labelled (see below), the final represented interval `[floor(last), floor(last) + 1h)` may extend after the last image timestamp. As a separate check, **image-hour availability** across all individual image timestamps is **11,768 / 11,768**. No new K2 denominator has been approved, and the four singleton exclusions below remain unchanged.
+
+To reproduce the sequence-interval weather coverage results, run `python -B -m data.weather_coverage` from the repository root with the local ETH metadata in place.
+
+**Image time.** In the reply received on 2026-12-01 at 03:01:44 Vietnam time, the dataset author confirmed that all image timestamps use fixed `UTC+02:00`. The earlier UTC label on the image times was incorrect. The first 15 characters of each `file_id` give the camera time. In `build_index()`, `date_time` stores that time at `UTC+02:00`, `date_time_utc` stores its UTC equivalent, and `date_time_raw` preserves the original RDS value. All 11,768 filename times match the displayed RDS times. They fall in May and June, so the earlier `Europe/Zurich` rule gives the same UTC times for these observations.
+
+**Weather time and start-of-interval labelling.** The author confirmed that date-only entries represent midnight. In his follow-up reply received on **2026-12-03 at 14:14:44 Vietnam time** (07:14:44 UTC), Jonas confirmed that weather is logged each minute and that hourly aggregates are labelled at the **beginning** of each averaging interval (`[t, t + 1h)`), not the end. His earlier 1 December reply noted no winter-to-summer clock jump in the station timestamps and suggested `UTC+00:00`, supporting the UTC working basis used here. The physical station-clock setting is still inferred as UTC rather than explicitly confirmed at hardware level, and operational release latency for real-time forecasting remains unknown. `data/weather.py` loads all 12,073 UTC start-labelled hourly records (`missing T/RH: 0/0`) while preserving `meta/weather_covariates.csv` unchanged, and `select_completed_hours()` applies the necessary completed-interval cutoff (`timestamp + 1h <= prediction_time`) without claiming operational release availability.
+
+**Reconciliation scope.** The external archive supplied by the author (`covar_data_position_id_.zip`) contains **already-hourly** station exports for positions 72–76 with `+0000` timestamps, not 1-minute raw logs. The accompanying script `prep_meteodat.R` averages available position values at the same hourly timestamp with `NA` propagation and then forward-fills (`ffill`). Reproducing those steps matched all **12,073** published timestamp/temperature/humidity rows within `1e-9` (max absolute difference `3.91e-14` for `mean_tmp` and `4.26e-14` for `mean_rh`), including all **503** midnight rows, with **86** station hours forward-filled for both variables. This check verifies hourly export-to-published CSV aggregation; it is **not** a verification of minute-to-hour aggregation. The published CSV and leaf table are sufficient to repeat coverage calculations; repeating the export comparison also requires the external ZIP outside Git.
+
+From the repository root, run `python -B -m data.weather_reconciliation --zip "$env:USERPROFILE/Downloads/covar_data_position_id_.zip"` (append `--include-local-sizes` only when all `ESWW0070020_1` sample files, all three metadata CSVs, and `data_leaf.rds` are present locally). See [weather_reconciliation.md](weather_reconciliation.md) for checksums, matched row counts, and sample sizes in bytes.
+
+**Recorded source discrepancies (not an error verdict; no new email sent).** Two discrepancies across sources are recorded for traceability:
+- **Logging frequency:** A2 (`10.1094/PHYTO-05-25-0187-R`) reports 10-minute weather logging, whereas Jonas's 2026-12-03 email reports 1-minute logging.
+- **Sensor count vs. position IDs:** A2 reports 3 sensors in 2024, whereas the May–June 2024 exported `TmpAir`/`RhAir` files contain all four positions `73, 74, 75, 76` (2023 uses position `72`). Position IDs are not proven equivalent to distinct physical sensors.
+
+| Calculation | Weather records used | Sequences evaluated | Covered / expected sequence-hours | Overall coverage | Sequences at or above 90% |
+|---|---:|---:|---:|---:|---:|
+| Earlier audit, weather times interpreted as UTC | 11,570 | 1,025 | 323,582 / 337,822 | 95.78% | 1,025 / 1,025 |
+| Earlier audit, weather times interpreted as Europe/Zurich | 11,568 | 1,025 | 323,582 / 337,822 | 95.78% | 1,025 / 1,025 |
+| Image and weather timestamps on the common UTC basis (hour-label availability, `ceil(first)..floor(last)`) | 12,073 | 1,025 | 337,822 / 337,822 | **100%** | 1,025 / 1,025 |
+
+The earlier audit used the clock labels from the index and omitted the 503 date-only rows. The Europe/Zurich weather scenario also omitted two records at daylight-saving transitions. In the normalized check, including the 00:00 UTC rows accounts for the 14,240 additional covered sequence-hour slots. A station hour can contribute to multiple sequences. Separate image-hour availability is **11,768 / 11,768**.
+
+### Four sequences outside the eligible intervals
+
+| leaf_UID | Image records | Camera time (UTC+02:00) | Converted UTC | Reason for exclusion |
+|---|---:|---|---|---|
+| `ESWW0090053_1` | 1 | 2024-06-15 16:32:30 | 2024-06-15 14:32:30 | One image timestamp, so first and last coincide. |
+| `ESWW0090057_4` | 1 | 2024-06-10 13:58:01 | 2024-06-10 11:58:01 | One image timestamp, so first and last coincide. |
+| `ESWW0090066_3` | 1 | 2024-06-13 09:55:38 | 2024-06-13 07:55:38 | One image timestamp, so first and last coincide. |
+| `ESWW0090129_8` | 1 | 2024-05-28 13:06:53 | 2024-05-28 11:06:53 | One image timestamp, so first and last coincide. |
+
+Each of these four leaf UIDs contributes to the index total of 1,029. Each has one timestamp and therefore supplies no first-to-last interval for this coverage calculation; these four exclusions remain unchanged.
+
+**Interpretation.** The 100% figure (`337,822 / 337,822`) describes hour-label availability of temperature and humidity in the published hourly covariates over `ceil(first)..floor(last)` (with start-labelled intervals whose final interval may extend past the last image timestamp), while image-hour availability is `11,768 / 11,768`. The published series has 86 station hours forward-filled for both variables from preceding valid values, corresponding to 687 sequence-hour slots in this check. Start-of-interval labelling is now clarified by author correspondence; physical station-clock setting (still inferred UTC), release latency, and a supported sequence-level pathogen mapping remain open for K2.
 
 ## 8. Hardware and storage feasibility (K3)
 
-Latest Windows-reported graphics adapters:
+Windows-reported graphics adapters recorded during the S01 hardware check:
 
 - AMD Radeon R5 M420: 2 GB reported memory.
 - Intel HD Graphics 620: 1 GB reported memory.
 
-These are values reported by Windows, not a specialist VRAM benchmark; nevertheless, neither reported adapter meets the roadmap’s ≥8 GB VRAM condition. The C: drive had approximately 2.23 GB free in the latest check. K3 is **not met on the current machine** for full-dataset processing. Small CPU-based metadata/index tasks and the one-sequence loader smoke test have succeeded.
+Neither adapter meets the roadmap's ≥8 GB VRAM requirement. On 2026-12-03, `shutil.disk_usage` measured **26,269,990,912 bytes (~26.27 GB)** free on `C:` (a fluctuating snapshot; the earlier ~2.23 GB check is historical). Even with ~26.27 GB free, K3 is **not met on the current machine** for full-dataset processing. Small CPU-based metadata/index tasks and the one-sequence loader smoke test have succeeded. Separately, the Colab Free Option A run (`ESWW0070020_1`, 2026-12-09) received a `Tesla T4` (`15,360 MiB` VRAM; highest recorded GPU memory usage at stage boundaries: `5,767 MiB`); recorded filesystem usage at stage boundaries ranged from approximately `1.09` to `1.52 GB` (of `120.94 GB` total), and the result archive was `183,687,985 bytes`. Because Colab Free does not guarantee GPU allocation across sessions and school-machine Option B (~378 GB full dataset) remains unapproved, full-dataset compute feasibility remains open (see [k3_run_plan.md](k3_run_plan.md) and [k3_execution_report.md](k3_execution_report.md)).
 
 ## 9. S01 gate status
 
 | Gate / requirement | Status | Evidence / open issue |
 |---|---|---|
 | `build_index()` and `count_sequences()` | Partial / sample-level verified | Index runs with 11,768 rows and 1,029 sequences; only 14 local JPGs/masks exist. |
-| `load_station()` | Implemented and tested | 11,570 hourly rows loaded; `T`/`RH` complete in hourly subset; weather timezone unresolved. |
+| `load_station()` | Verified on local metadata (2026-12-04) | Loads all 12,073 UTC start-labelled hourly rows (`(12073, 3)`, missing T/RH: `0 / 0`, including 503 midnight rows) while rejecting malformed, off-hour, or duplicate UTC timestamps and preserving the original CSV. `select_completed_hours()` enforces the necessary completed-interval cutoff only. |
 | Author toolkit reader on one sample | Pass | 14 images and 14 masks loaded; `TOOLKIT_SMOKE=PASS`. |
-| Author’s full processing pipeline | Blocked | No raw image tree, trained `models/best.pt`, `leaf-toolkit`, predictions, or full expected `Output/` tree. |
-| K1 — ETH data + reader usable | Partial under Plan B | Metadata/RDS and sample loader work; full dataset was not downloaded. |
-| K2 — weather coverage ≥90% | Provisional pass for computed coverage only | 95.78% under two timezone assumptions; timezone/denominator require confirmation. |
-| K2 — ≥100 sequences per pathogen | Unverified / blocked | No authoritative sequence-level pathogen mapping was found in inspected metadata/RDS. Treatment groups and symptom markers are not equivalent to pathogen labels. |
-| K3 — ≥8 GB GPU VRAM and sufficient storage | Not met locally | Windows reports 1–2 GB on listed adapters; C: has ~2.23 GB free. |
-| Literature Matrix ≥15 entries | Count check passed | Workbook has 15 article entries by the local count command; bibliographic details and reading notes still need source-level validation. |
-| Published-vs-local sequence/image counts | Unresolved | 1,032 / 12,520 published versus 1,029 sequence IDs / 11,768 leaf-index rows locally. |
-
-## 10. Recommended next actions
-
-1. Keep Plan B; do not download all raw or processing outputs onto the current C: drive.
-2. Preserve `docs/sequence_counts_by_group.csv`; label its pycn/rust columns as symptom markers, not pathogen classes.
-3. Seek the authoritative disease-occurrence/label mapping and weather timestamp timezone from the paper’s supplementary materials, dataset manifest, or authors.
-4. If full pipeline reproduction is required, use a machine with adequate storage and compatible dependencies, and obtain the official model checkpoint and original raw-image/label inputs first.
-5. Keep K1 partial, K2 partially verified, and K3 not met until the outstanding evidence is available.
+| Author's full processing pipeline | Blocked locally; single-sequence Option A completed on Colab; full dataset unrun | Locally blocked (no `raw/`, weights, or DL dependencies). On Colab Option A (`ESWW0070020_1`), `01`/`03`/`04`/`05` finished in `20261209T153150502617Z_cropfix` and `06_track` finished in `20261209T164557842324Z_retry06_distance` via an external runner with runtime adapters and crop/distance fixes (14 leaf-data files, 10 lesion-data files for lesion-bearing frames, validation passed, 256 verified files). Full dataset unrun; see [k3_execution_report.md](k3_execution_report.md). |
+| K1 — ETH data + reader usable | Partial (S01 conditionally closed per supervisor) | Metadata/RDS and one-sample loader work; separately, one 2023 raw sequence (`ESWW0070020_1`) completed through tracking on Colab across two checkpointed runs. Full dataset not downloaded and full-dataset processing remains pending. |
+| K2 — weather coverage ≥90% in both seasons | Met on UTC basis (station clock unconfirmed) | Original hour-label availability over `ceil(first)..floor(last)` is 100% (`337,822 / 337,822`: 139,809/139,809 across 385 sequences in 2023; 198,013/198,013 across 640 sequences in 2024; 4 singletons excluded unchanged; last start-labelled interval may extend past last image). Separate image-hour availability is `11,768 / 11,768`; no new denominator approved. Start-labelled hourly convention clarified (2026-12-03); physical station clock still inferred UTC, release latency unknown, and logging/position source discrepancies recorded. |
+| K2 — ≥100 sequences per pathogen | Unverified / blocked | No authoritative sequence-level pathogen mapping exists in inspected metadata/RDS. Treatment groups and symptom markers cannot generate pathogen labels. A multi-label design and K2 counting rule are documented in [label_definition.md](label_definition.md); no sequence-level labels have been assigned yet. |
+| K3 — ≥8 GB GPU VRAM and sufficient storage | Not met locally; single-sequence Option A executed on Colab; Option B not approved | Local Windows check: 1–2 GB VRAM (`AMD Radeon R5 M420` 2 GB; `Intel HD Graphics 620` 1 GB) and ~26.27 GB free on `C:` (2026-12-03). Colab Option A (`Tesla T4`, `15,360 MiB` VRAM, highest recorded GPU memory usage at stage boundaries `5,767 MiB`; sum of successful-stage runtimes `1,763.10 s`; recorded filesystem usage at stage boundaries `~1.09–1.52 GB`; result archive `183,687,985` B). School-machine Option B is not approved. |
+| Literature Matrix ≥15 entries | Count check passed | 15 studies retained (`A1–A7, N1, N2, N4–N9`; `A4` replaced `N3`), with core papers (`A1–A7`) and A2 notes documented in `literature_matrix.xlsx`. Per-paper reading status (including excerpt, preprint-version, and abstract-only notes for `N1`, `N2`, and `N6`) is recorded in Row 17. |
+| Published-vs-local sequence/image counts | Author explanation received; identifier reconciliation pending | Jonas attributed missing series to alignment failures without supplying excluded IDs, so the difference between published counts (1,032 sequences; 12,520 RGB images) and `data_leaf.rds` (1,029 sequences; 11,768 rows), as well as the 392-leaf A2 subset, cannot yet be mapped by ID. |
 
 ## References
 
 - Dataset paper: Anderegg & McDonald (2026), *High-Resolution Leaf Image Sequences with Geometric Alignment for Dynamic Phenotyping of Foliar Diseases*, Scientific Data 13, 247. https://doi.org/10.1038/s41597-026-06567-y
 - Author toolkit repository: https://github.com/and-jonas/sympathique-wheat
+- Lesion-growth study (A2): Anderegg et al., *Phytopathology*, https://doi.org/10.1094/PHYTO-05-25-0187-R
+- Isolate and field-treatment paper (2021–2022 trials): https://doi.org/10.34133/plantphenomics.0053
+
+> **Historical record pointer:** The section below preserves the original 2026-10-18 post-commit validation snapshot verbatim for provenance. It records earlier outputs (26-column index, 11,570-row legacy weather loader, 4-test suite, and earlier pending items); see Sections 1–9 above for current status as of 2026-12-10.
 
 ## Reproducibility Record — Post-Commit Validation
 
