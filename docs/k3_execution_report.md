@@ -132,6 +132,8 @@ The author's source files were kept unchanged. The runner applied the documented
 
   These matches indicate that objects in the black regions of `F06` and `F12` are retained across frames, consistent with the toolkit's temporal retention logic (`complement_mask()` and the `overlap < 0.1` carry-over loop in `SymptomTracker.py:239, 259–267`); comparing final masks does not isolate the contribution of each branch.
 
+All 14 Colab frames of `ESWW0070020_1` were matched by filename to the published 2023 `data_leaf.rds`. F12 showed the largest differences: Colab `placl` was lower by 0.007686 (0.769 percentage points), and `la_tot` was lower by 958,466 pixels (26.53%). In F06, `la_tot` was 494,282 pixels (13.66%) lower. The aligned images for F06 and F12 both had black regions, but this comparison does not show whether those regions caused the differences.
+
 ---
 
 ## 6. Limitations and Verification Scope
