@@ -165,6 +165,12 @@ python -B tools/k3/compare_k3_published.py `
   --output docs/k3_esww0070020_1_published_comparison.csv
 ```
 
+### Ablation runs (22 December 2026)
+
+With `original_roi_v1` disabled and `float64_v1` retained (run `20261222T102810972604Z_ablation_A_legacy_crop`), the run stopped at Stage 05 because the aligned mask for F08 was empty. With `original_roi_v1` retained and `float64_v1` disabled (run `20261222T111401713919Z_ablation_B_uint8`), Stage 06 failed with an `OverflowError` (451 exceeds the `uint8` range).
+
+Neither run produced a complete PLACL series. The cause of the differences at F06 and F12 remains unresolved and will be recorded as a risk at Gate M1.
+
 ---
 
 ## 6. Limitations and Verification Scope
