@@ -165,14 +165,67 @@ python -B tools/k3/compare_k3_published.py `
   --output docs/k3_esww0070020_1_published_comparison.csv
 ```
 
+**Offline unit test command (Windows PowerShell, from repository root):**
+
+```powershell
+python -B -m pytest -v -p no:cacheprovider --basetemp "$env:TEMP\k3_compare_pytest_tmp" tools/k3/tests/test_compare_k3_published.py
+```
+
+Verified from the repository root (`3 passed`: exact unrounded 14-frame comparison, `NA` when `RDS == 0`, and error rejection on missing, duplicate, or non-14 frame counts). `--basetemp` avoids restricted default Windows `pytest` temp directories without writing inside the repository.
+
 ### Ablation runs (22 December 2026)
 
 With `original_roi_v1` disabled and `float64_v1` retained (run `20261222T102810972604Z_ablation_A_legacy_crop`), the run stopped at Stage 05 because the aligned mask for F08 was empty. With `original_roi_v1` retained and `float64_v1` disabled (run `20261222T111401713919Z_ablation_B_uint8`), Stage 06 failed with an `OverflowError` (451 exceeds the `uint8` range).
 
 Neither run produced a complete PLACL series. The cause of the differences at F06 and F12 remains unresolved and will be recorded as a risk at Gate M1.
 
+### Aligned RGB Black-Pixel Analysis (`ESWW0070020_1`)
+
+- **Method:** All 14/14 aligned `Output/ESWW0070020_1/result/piecewise/*.JPG` images (`4,810 x 791` = `3,804,710` px each) were read in memory from `k3_results_ESWW0070020_1_20261209T164557842324Z_retry06_distance.zip` and matched 1-to-1 by `file_id` stem to [k3_esww0070020_1_published_comparison.csv](k3_esww0070020_1_published_comparison.csv). Exact-black (`R = G = B = 0`) and near-black (all channels `<= 5` and `<= 10`) pixels were counted across the full image and inside a fixed leaf reference region taken from non-zero pixels of the F02 aligned mask (`Output/ESWW0070020_1/mask_aligned/piecewise/20230527_102010_ESWW0070020_1.png`, `3,503,032` px; used only as a reference region, not ground truth), then compared against `RDS la_tot - Colab la_tot`. CSV results in [k3_esww0070020_1_black_pixel_analysis.csv](k3_esww0070020_1_black_pixel_analysis.csv) were computed from images decoded with `Pillow 13.0.0` using [tools/k3/analyze_k3_black_pixels.py](../tools/k3/analyze_k3_black_pixels.py).
+
+| Frame | RDS - Colab `la_tot` | Full `== 0` | Full `<= 5` | Full `<= 10` | F02 Mask `== 0` | F02 Mask `<= 5` | F02 Mask `<= 10` | Excess vs. F02 Baseline | Residual after F02 Mask `<= 5` |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `F01` | 142,970 | 0 | 0 | 0 | 0 | 0 | 0 | 27,920 | 142,970 |
+| `F02` | 115,050 | 273,585 | 299,035 | 301,410 | 0 | 0 | 0 | 0 | 115,050 |
+| `F03` | 115,349 | 273,667 | 298,460 | 301,760 | 20 | 237 | 410 | 299 | 115,112 |
+| `F04` | 114,801 | 274,078 | 299,632 | 301,505 | 0 | 0 | 3 | -249 | 114,801 |
+| `F05` | 270,949 | 430,882 | 455,288 | 457,504 | 150,305 | 155,582 | 155,992 | 155,899 | 115,367 |
+| `F06` | 494,282 | 652,647 | 678,098 | 680,401 | 374,721 | 378,863 | 378,952 | 379,232 | 115,419 |
+| `F07` | 335,455 | 498,741 | 521,018 | 521,794 | 217,545 | 220,225 | 220,317 | 220,405 | 115,230 |
+| `F08` | 115,390 | 274,723 | 300,318 | 301,714 | 0 | 90 | 206 | 340 | 115,300 |
+| `F09` | 277,162 | 434,060 | 461,168 | 463,263 | 157,643 | 161,705 | 161,810 | 162,112 | 115,457 |
+| `F10` | 115,911 | 275,674 | 300,298 | 301,791 | 16 | 282 | 355 | 861 | 115,629 |
+| `F11` | 271,362 | 431,116 | 455,265 | 457,431 | 150,144 | 155,482 | 155,996 | 156,312 | 115,880 |
+| `F12` | 958,466 | 1,124,907 | 1,146,026 | 1,148,215 | 839,496 | 846,172 | 846,767 | 843,416 | 112,294 |
+| `F13` | 115,520 | 273,472 | 299,126 | 301,323 | 0 | 0 | 0 | 470 | 115,520 |
+| `F14` | 116,081 | 274,258 | 299,326 | 301,363 | 0 | 1 | 4 | 1,031 | 116,080 |
+
+- **Baseline offset (~3.2%):** Across the 7 warped frames with minimal dark intrusion (F02, F03, F04, F08, F10, F13, F14; at most `282` px at `<= 5` inside the F02 mask), `RDS la_tot - Colab la_tot` stayed within `114,801`–`116,081` px (`-3.17%` to `-3.22%`; F02 baseline `115,050` px, 7-frame median `115,390` px). F01 (the unwarped first frame, `0` dark pixels) had a `142,970`-px deficit (`-3.76%`).
+- **Intermediate frames (F05, F07, F09, F11; `-7.49%` to `-9.27%`):** Near-black (`<= 5`) pixels inside the F02 mask (`155,482`–`220,225` px) accounted for `99.47%`–`99.92%` of the excess deficit above F02 (`155,899`–`220,405` px), leaving residuals (`115,230`–`115,880` px) inside the baseline band.
+- **F06 (`-13.66%`):** Total deficit was `494,282` px (`379,232` px above F02). Inside the F02 mask, dark pixels totaled `374,721` (`== 0`), `378,863` (`<= 5`), and `378,952` (`<= 10`). At `<= 5`, this matched `99.90%` of the excess deficit and left a `115,419`-px residual within the baseline band.
+- **F12 (`-26.53%`):** Total deficit was `958,466` px (`843,416` px above F02). Inside the F02 mask, dark pixels totaled `839,496` (`== 0`), `846,172` (`<= 5` via Pillow/OpenCV `libjpeg-turbo`; Windows GDI+ yields `846,171`, a 1-px JPEG IDCT boundary difference), and `846,767` (`<= 10`). At `<= 5`, this matched `100.33%` of the excess deficit and left a `112,294`-px residual; published RDS `la_tot` on F12 was `5,992` px lower than on F02.
+
+These counts align closely with the extra `la_tot` shortfall above the ~115k-px baseline on F05–F07, F09, F11, and F12, but do not identify the root cause of the ~3.2% baseline offset, the aligned black regions, or the downstream `placl` differences (which also depend on lesion/pycnidia segmentation and temporal carry-over).
+
+**Rerun command (Windows PowerShell, from repository root; requires Pillow or OpenCV):**
+
+```powershell
+python -B tools/k3/analyze_k3_black_pixels.py `
+  --zip "<path/to/k3_results_ESWW0070020_1_20261209T164557842324Z_retry06_distance.zip>" `
+  --comparison-csv docs/k3_esww0070020_1_published_comparison.csv `
+  --output docs/k3_esww0070020_1_black_pixel_analysis.csv
+```
+
+**Offline unit test command (Windows PowerShell, from repository root):**
+
+```powershell
+python -B -m pytest -v -p no:cacheprovider --basetemp "$env:TEMP\k3_compare_pytest_tmp" tools/k3/tests/test_analyze_k3_black_pixels.py
+```
+
 ---
 
 ## 6. Limitations and Verification Scope
 
 The crop-coordinate correction (`original_roi_v1`) and `float64` distance profiles (`float64_v1`) may change results compared with the original code. Automated validation checks file counts, readability, and SHA-256 checksums, and the 2026-12-10 local ZIP check verified CRC integrity, all `14` `leaf_data` and `10` `lesion_data` tables, qualitative visual inspection of all `14` frames, and `instance_mask` comparisons for `F06` and `F12`. Observed non-background area varies across frames—most visibly in `F06` and `F12`, where tracked objects also appear inside black regions—limiting direct cross-frame comparison of damage ratios. In addition, frames `F01`–`F04` retain finite `mean_dist`, `std_dist`, and `cv_dist` values despite `n_lesion = 0` (`SymptomTracker.py:301–306`), so finite values alone do not ensure meaningful lesion-distance features in zero-lesion frames. Quantitative segmentation and tracking accuracy (e.g., IoU/F1 or tracking accuracy against ground truth) remain unmeasured.
+
+**Gate M1 risk — `la_tot` denominator offset and alignment black regions:** After the halted ablation runs, neither the ~3.2% baseline `la_tot` offset (`114,801`–`116,081` px on warped frames; `142,970` px on F01) nor the aligned black regions associated with the extra `la_tot` shortfalls on F05–F07, F09, F11, and F12 (up to `-26.53%` `la_tot` and `-12.78%` `placl` on F12) has an isolated root cause. Because `placl` uses `la_tot - la_insect` as its denominator, both effects remain tracked as a risk for Gate M1 before scaling to the 50-sequence pilot.
