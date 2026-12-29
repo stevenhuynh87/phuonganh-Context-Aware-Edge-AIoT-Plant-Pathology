@@ -1,0 +1,4361 @@
+{
+  "split": "train",
+  "mode": "cross_season",
+  "seasons": [
+    2023
+  ],
+  "seed": 42,
+  "group_by": "plot_UID",
+  "stratify_by": "trt",
+  "horizons_hours": [
+    24,
+    48,
+    72
+  ],
+  "tolerance_hours": 6.0,
+  "plot_count": 29,
+  "leaf_count": 286,
+  "frame_count": 3868,
+  "leaves_with_any_pair": 286,
+  "zero_pair_leaf_count": 0,
+  "total_pairs": 7184,
+  "horizons": {
+    "24": {
+      "leaves": 286,
+      "pairs": 2568
+    },
+    "48": {
+      "leaves": 285,
+      "pairs": 2399
+    },
+    "72": {
+      "leaves": 285,
+      "pairs": 2217
+    }
+  },
+  "plot_UIDs": [
+    "ESWW0070020",
+    "ESWW0070023",
+    "ESWW0070025",
+    "ESWW0070044",
+    "ESWW0070057",
+    "ESWW0070060",
+    "ESWW0070064",
+    "ESWW0070071",
+    "ESWW0070072",
+    "ESWW0070075",
+    "ESWW0070087",
+    "ESWW0070094",
+    "ESWW0070105",
+    "ESWW0070112",
+    "ESWW0070121",
+    "ESWW0070132",
+    "ESWW0070141",
+    "ESWW0070144",
+    "ESWW0070158",
+    "ESWW0070165",
+    "ESWW0070172",
+    "ESWW0070173",
+    "ESWW0070180",
+    "ESWW0070183",
+    "ESWW0070194",
+    "ESWW0070202",
+    "ESWW0070232",
+    "ESWW0070240",
+    "ESWW0070250"
+  ],
+  "leaf_UIDs": [
+    "ESWW0070020_1",
+    "ESWW0070020_10",
+    "ESWW0070020_2",
+    "ESWW0070020_3",
+    "ESWW0070020_4",
+    "ESWW0070020_5",
+    "ESWW0070020_6",
+    "ESWW0070020_7",
+    "ESWW0070020_8",
+    "ESWW0070020_9",
+    "ESWW0070023_1",
+    "ESWW0070023_10",
+    "ESWW0070023_2",
+    "ESWW0070023_3",
+    "ESWW0070023_4",
+    "ESWW0070023_5",
+    "ESWW0070023_6",
+    "ESWW0070023_7",
+    "ESWW0070023_8",
+    "ESWW0070023_9",
+    "ESWW0070025_1",
+    "ESWW0070025_10",
+    "ESWW0070025_2",
+    "ESWW0070025_3",
+    "ESWW0070025_5",
+    "ESWW0070025_6",
+    "ESWW0070025_7",
+    "ESWW0070025_8",
+    "ESWW0070025_9",
+    "ESWW0070044_1",
+    "ESWW0070044_2",
+    "ESWW0070044_3",
+    "ESWW0070044_4",
+    "ESWW0070044_5",
+    "ESWW0070044_6",
+    "ESWW0070044_7",
+    "ESWW0070044_8",
+    "ESWW0070044_9",
+    "ESWW0070057_1",
+    "ESWW0070057_10",
+    "ESWW0070057_2",
+    "ESWW0070057_3",
+    "ESWW0070057_4",
+    "ESWW0070057_5",
+    "ESWW0070057_6",
+    "ESWW0070057_7",
+    "ESWW0070057_8",
+    "ESWW0070057_9",
+    "ESWW0070060_1",
+    "ESWW0070060_10",
+    "ESWW0070060_2",
+    "ESWW0070060_3",
+    "ESWW0070060_4",
+    "ESWW0070060_5",
+    "ESWW0070060_6",
+    "ESWW0070060_7",
+    "ESWW0070060_8",
+    "ESWW0070060_9",
+    "ESWW0070064_1",
+    "ESWW0070064_10",
+    "ESWW0070064_2",
+    "ESWW0070064_3",
+    "ESWW0070064_4",
+    "ESWW0070064_5",
+    "ESWW0070064_6",
+    "ESWW0070064_7",
+    "ESWW0070064_9",
+    "ESWW0070071_1",
+    "ESWW0070071_10",
+    "ESWW0070071_2",
+    "ESWW0070071_3",
+    "ESWW0070071_5",
+    "ESWW0070071_6",
+    "ESWW0070071_7",
+    "ESWW0070071_8",
+    "ESWW0070071_9",
+    "ESWW0070072_1",
+    "ESWW0070072_10",
+    "ESWW0070072_2",
+    "ESWW0070072_3",
+    "ESWW0070072_4",
+    "ESWW0070072_5",
+    "ESWW0070072_6",
+    "ESWW0070072_7",
+    "ESWW0070072_8",
+    "ESWW0070072_9",
+    "ESWW0070075_1",
+    "ESWW0070075_10",
+    "ESWW0070075_2",
+    "ESWW0070075_3",
+    "ESWW0070075_4",
+    "ESWW0070075_5",
+    "ESWW0070075_6",
+    "ESWW0070075_7",
+    "ESWW0070075_8",
+    "ESWW0070075_9",
+    "ESWW0070087_1",
+    "ESWW0070087_10",
+    "ESWW0070087_2",
+    "ESWW0070087_3",
+    "ESWW0070087_4",
+    "ESWW0070087_5",
+    "ESWW0070087_6",
+    "ESWW0070087_7",
+    "ESWW0070087_8",
+    "ESWW0070087_9",
+    "ESWW0070094_1",
+    "ESWW0070094_10",
+    "ESWW0070094_2",
+    "ESWW0070094_3",
+    "ESWW0070094_4",
+    "ESWW0070094_5",
+    "ESWW0070094_6",
+    "ESWW0070094_7",
+    "ESWW0070094_8",
+    "ESWW0070094_9",
+    "ESWW0070105_1",
+    "ESWW0070105_10",
+    "ESWW0070105_2",
+    "ESWW0070105_3",
+    "ESWW0070105_4",
+    "ESWW0070105_5",
+    "ESWW0070105_6",
+    "ESWW0070105_7",
+    "ESWW0070105_8",
+    "ESWW0070105_9",
+    "ESWW0070112_1",
+    "ESWW0070112_10",
+    "ESWW0070112_2",
+    "ESWW0070112_3",
+    "ESWW0070112_4",
+    "ESWW0070112_5",
+    "ESWW0070112_6",
+    "ESWW0070112_7",
+    "ESWW0070112_8",
+    "ESWW0070112_9",
+    "ESWW0070121_1",
+    "ESWW0070121_10",
+    "ESWW0070121_2",
+    "ESWW0070121_3",
+    "ESWW0070121_4",
+    "ESWW0070121_5",
+    "ESWW0070121_6",
+    "ESWW0070121_7",
+    "ESWW0070121_8",
+    "ESWW0070121_9",
+    "ESWW0070132_1",
+    "ESWW0070132_10",
+    "ESWW0070132_2",
+    "ESWW0070132_3",
+    "ESWW0070132_4",
+    "ESWW0070132_5",
+    "ESWW0070132_6",
+    "ESWW0070132_7",
+    "ESWW0070132_8",
+    "ESWW0070132_9",
+    "ESWW0070141_1",
+    "ESWW0070141_10",
+    "ESWW0070141_2",
+    "ESWW0070141_3",
+    "ESWW0070141_4",
+    "ESWW0070141_5",
+    "ESWW0070141_6",
+    "ESWW0070141_7",
+    "ESWW0070141_8",
+    "ESWW0070141_9",
+    "ESWW0070144_1",
+    "ESWW0070144_10",
+    "ESWW0070144_2",
+    "ESWW0070144_3",
+    "ESWW0070144_4",
+    "ESWW0070144_5",
+    "ESWW0070144_6",
+    "ESWW0070144_7",
+    "ESWW0070144_8",
+    "ESWW0070144_9",
+    "ESWW0070158_1",
+    "ESWW0070158_10",
+    "ESWW0070158_2",
+    "ESWW0070158_3",
+    "ESWW0070158_4",
+    "ESWW0070158_5",
+    "ESWW0070158_6",
+    "ESWW0070158_7",
+    "ESWW0070158_8",
+    "ESWW0070158_9",
+    "ESWW0070165_1",
+    "ESWW0070165_10",
+    "ESWW0070165_2",
+    "ESWW0070165_3",
+    "ESWW0070165_4",
+    "ESWW0070165_5",
+    "ESWW0070165_6",
+    "ESWW0070165_7",
+    "ESWW0070165_8",
+    "ESWW0070165_9",
+    "ESWW0070172_1",
+    "ESWW0070172_10",
+    "ESWW0070172_2",
+    "ESWW0070172_3",
+    "ESWW0070172_4",
+    "ESWW0070172_5",
+    "ESWW0070172_6",
+    "ESWW0070172_7",
+    "ESWW0070172_8",
+    "ESWW0070172_9",
+    "ESWW0070173_1",
+    "ESWW0070173_10",
+    "ESWW0070173_2",
+    "ESWW0070173_3",
+    "ESWW0070173_4",
+    "ESWW0070173_5",
+    "ESWW0070173_6",
+    "ESWW0070173_7",
+    "ESWW0070173_8",
+    "ESWW0070173_9",
+    "ESWW0070180_1",
+    "ESWW0070180_10",
+    "ESWW0070180_2",
+    "ESWW0070180_3",
+    "ESWW0070180_4",
+    "ESWW0070180_5",
+    "ESWW0070180_6",
+    "ESWW0070180_7",
+    "ESWW0070180_8",
+    "ESWW0070180_9",
+    "ESWW0070183_1",
+    "ESWW0070183_10",
+    "ESWW0070183_2",
+    "ESWW0070183_3",
+    "ESWW0070183_4",
+    "ESWW0070183_5",
+    "ESWW0070183_6",
+    "ESWW0070183_7",
+    "ESWW0070183_8",
+    "ESWW0070183_9",
+    "ESWW0070194_1",
+    "ESWW0070194_10",
+    "ESWW0070194_2",
+    "ESWW0070194_3",
+    "ESWW0070194_4",
+    "ESWW0070194_5",
+    "ESWW0070194_6",
+    "ESWW0070194_7",
+    "ESWW0070194_8",
+    "ESWW0070194_9",
+    "ESWW0070202_1",
+    "ESWW0070202_10",
+    "ESWW0070202_2",
+    "ESWW0070202_3",
+    "ESWW0070202_4",
+    "ESWW0070202_5",
+    "ESWW0070202_6",
+    "ESWW0070202_7",
+    "ESWW0070202_8",
+    "ESWW0070202_9",
+    "ESWW0070232_1",
+    "ESWW0070232_10",
+    "ESWW0070232_2",
+    "ESWW0070232_3",
+    "ESWW0070232_4",
+    "ESWW0070232_5",
+    "ESWW0070232_6",
+    "ESWW0070232_7",
+    "ESWW0070232_8",
+    "ESWW0070232_9",
+    "ESWW0070240_1",
+    "ESWW0070240_10",
+    "ESWW0070240_2",
+    "ESWW0070240_3",
+    "ESWW0070240_4",
+    "ESWW0070240_5",
+    "ESWW0070240_6",
+    "ESWW0070240_7",
+    "ESWW0070240_8",
+    "ESWW0070240_9",
+    "ESWW0070250_1",
+    "ESWW0070250_10",
+    "ESWW0070250_2",
+    "ESWW0070250_3",
+    "ESWW0070250_4",
+    "ESWW0070250_5",
+    "ESWW0070250_6",
+    "ESWW0070250_7",
+    "ESWW0070250_8",
+    "ESWW0070250_9"
+  ],
+  "leaves": [
+    {
+      "leaf_UID": "ESWW0070020_1",
+      "plot_UID": "ESWW0070020",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 14,
+      "pair_counts": {
+        "24": 7,
+        "48": 10,
+        "72": 9
+      },
+      "total_pairs": 26,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070020_10",
+      "plot_UID": "ESWW0070020",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 14,
+      "pair_counts": {
+        "24": 7,
+        "48": 10,
+        "72": 9
+      },
+      "total_pairs": 26,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070020_2",
+      "plot_UID": "ESWW0070020",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 15,
+      "pair_counts": {
+        "24": 8,
+        "48": 10,
+        "72": 10
+      },
+      "total_pairs": 28,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070020_3",
+      "plot_UID": "ESWW0070020",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 14,
+      "pair_counts": {
+        "24": 8,
+        "48": 9,
+        "72": 10
+      },
+      "total_pairs": 27,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070020_4",
+      "plot_UID": "ESWW0070020",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 15,
+      "pair_counts": {
+        "24": 8,
+        "48": 10,
+        "72": 10
+      },
+      "total_pairs": 28,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070020_5",
+      "plot_UID": "ESWW0070020",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 14,
+      "pair_counts": {
+        "24": 7,
+        "48": 10,
+        "72": 9
+      },
+      "total_pairs": 26,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070020_6",
+      "plot_UID": "ESWW0070020",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 15,
+      "pair_counts": {
+        "24": 8,
+        "48": 10,
+        "72": 10
+      },
+      "total_pairs": 28,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070020_7",
+      "plot_UID": "ESWW0070020",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 14,
+      "pair_counts": {
+        "24": 7,
+        "48": 10,
+        "72": 9
+      },
+      "total_pairs": 26,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070020_8",
+      "plot_UID": "ESWW0070020",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 14,
+      "pair_counts": {
+        "24": 7,
+        "48": 10,
+        "72": 9
+      },
+      "total_pairs": 26,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070020_9",
+      "plot_UID": "ESWW0070020",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 12,
+      "pair_counts": {
+        "24": 6,
+        "48": 9,
+        "72": 7
+      },
+      "total_pairs": 22,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070023_1",
+      "plot_UID": "ESWW0070023",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 16,
+      "pair_counts": {
+        "24": 10,
+        "48": 12,
+        "72": 10
+      },
+      "total_pairs": 32,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070023_10",
+      "plot_UID": "ESWW0070023",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 7,
+      "pair_counts": {
+        "24": 4,
+        "48": 4,
+        "72": 3
+      },
+      "total_pairs": 11,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070023_2",
+      "plot_UID": "ESWW0070023",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 15,
+      "pair_counts": {
+        "24": 8,
+        "48": 12,
+        "72": 9
+      },
+      "total_pairs": 29,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070023_3",
+      "plot_UID": "ESWW0070023",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 15,
+      "pair_counts": {
+        "24": 8,
+        "48": 12,
+        "72": 9
+      },
+      "total_pairs": 29,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070023_4",
+      "plot_UID": "ESWW0070023",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 16,
+      "pair_counts": {
+        "24": 8,
+        "48": 12,
+        "72": 7
+      },
+      "total_pairs": 27,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070023_5",
+      "plot_UID": "ESWW0070023",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 16,
+      "pair_counts": {
+        "24": 10,
+        "48": 12,
+        "72": 10
+      },
+      "total_pairs": 32,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070023_6",
+      "plot_UID": "ESWW0070023",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 14,
+      "pair_counts": {
+        "24": 6,
+        "48": 11,
+        "72": 6
+      },
+      "total_pairs": 23,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070023_7",
+      "plot_UID": "ESWW0070023",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 16,
+      "pair_counts": {
+        "24": 8,
+        "48": 11,
+        "72": 8
+      },
+      "total_pairs": 27,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070023_8",
+      "plot_UID": "ESWW0070023",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 16,
+      "pair_counts": {
+        "24": 10,
+        "48": 12,
+        "72": 10
+      },
+      "total_pairs": 32,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070023_9",
+      "plot_UID": "ESWW0070023",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 16,
+      "pair_counts": {
+        "24": 10,
+        "48": 12,
+        "72": 10
+      },
+      "total_pairs": 32,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070025_1",
+      "plot_UID": "ESWW0070025",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 15,
+      "pair_counts": {
+        "24": 8,
+        "48": 12,
+        "72": 9
+      },
+      "total_pairs": 29,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070025_10",
+      "plot_UID": "ESWW0070025",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 16,
+      "pair_counts": {
+        "24": 11,
+        "48": 12,
+        "72": 10
+      },
+      "total_pairs": 33,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070025_2",
+      "plot_UID": "ESWW0070025",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 17,
+      "pair_counts": {
+        "24": 11,
+        "48": 12,
+        "72": 11
+      },
+      "total_pairs": 34,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070025_3",
+      "plot_UID": "ESWW0070025",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 13,
+      "pair_counts": {
+        "24": 5,
+        "48": 8,
+        "72": 5
+      },
+      "total_pairs": 18,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070025_5",
+      "plot_UID": "ESWW0070025",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 16,
+      "pair_counts": {
+        "24": 10,
+        "48": 12,
+        "72": 10
+      },
+      "total_pairs": 32,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070025_6",
+      "plot_UID": "ESWW0070025",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 14,
+      "pair_counts": {
+        "24": 7,
+        "48": 9,
+        "72": 8
+      },
+      "total_pairs": 24,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070025_7",
+      "plot_UID": "ESWW0070025",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 16,
+      "pair_counts": {
+        "24": 10,
+        "48": 12,
+        "72": 10
+      },
+      "total_pairs": 32,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070025_8",
+      "plot_UID": "ESWW0070025",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 16,
+      "pair_counts": {
+        "24": 11,
+        "48": 12,
+        "72": 10
+      },
+      "total_pairs": 33,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070025_9",
+      "plot_UID": "ESWW0070025",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 16,
+      "pair_counts": {
+        "24": 11,
+        "48": 12,
+        "72": 10
+      },
+      "total_pairs": 33,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070044_1",
+      "plot_UID": "ESWW0070044",
+      "year": 2023,
+      "trt": "0F0I",
+      "frame_count": 3,
+      "pair_counts": {
+        "24": 1,
+        "48": 0,
+        "72": 0
+      },
+      "total_pairs": 1,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070044_2",
+      "plot_UID": "ESWW0070044",
+      "year": 2023,
+      "trt": "0F0I",
+      "frame_count": 15,
+      "pair_counts": {
+        "24": 10,
+        "48": 9,
+        "72": 10
+      },
+      "total_pairs": 29,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070044_3",
+      "plot_UID": "ESWW0070044",
+      "year": 2023,
+      "trt": "0F0I",
+      "frame_count": 17,
+      "pair_counts": {
+        "24": 12,
+        "48": 10,
+        "72": 10
+      },
+      "total_pairs": 32,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070044_4",
+      "plot_UID": "ESWW0070044",
+      "year": 2023,
+      "trt": "0F0I",
+      "frame_count": 17,
+      "pair_counts": {
+        "24": 12,
+        "48": 10,
+        "72": 10
+      },
+      "total_pairs": 32,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070044_5",
+      "plot_UID": "ESWW0070044",
+      "year": 2023,
+      "trt": "0F0I",
+      "frame_count": 17,
+      "pair_counts": {
+        "24": 12,
+        "48": 10,
+        "72": 10
+      },
+      "total_pairs": 32,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070044_6",
+      "plot_UID": "ESWW0070044",
+      "year": 2023,
+      "trt": "0F0I",
+      "frame_count": 17,
+      "pair_counts": {
+        "24": 12,
+        "48": 10,
+        "72": 10
+      },
+      "total_pairs": 32,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070044_7",
+      "plot_UID": "ESWW0070044",
+      "year": 2023,
+      "trt": "0F0I",
+      "frame_count": 17,
+      "pair_counts": {
+        "24": 12,
+        "48": 10,
+        "72": 10
+      },
+      "total_pairs": 32,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070044_8",
+      "plot_UID": "ESWW0070044",
+      "year": 2023,
+      "trt": "0F0I",
+      "frame_count": 17,
+      "pair_counts": {
+        "24": 12,
+        "48": 10,
+        "72": 10
+      },
+      "total_pairs": 32,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070044_9",
+      "plot_UID": "ESWW0070044",
+      "year": 2023,
+      "trt": "0F0I",
+      "frame_count": 18,
+      "pair_counts": {
+        "24": 12,
+        "48": 11,
+        "72": 11
+      },
+      "total_pairs": 34,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070057_1",
+      "plot_UID": "ESWW0070057",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 15,
+      "pair_counts": {
+        "24": 10,
+        "48": 10,
+        "72": 10
+      },
+      "total_pairs": 30,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070057_10",
+      "plot_UID": "ESWW0070057",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 14,
+      "pair_counts": {
+        "24": 9,
+        "48": 9,
+        "72": 9
+      },
+      "total_pairs": 27,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070057_2",
+      "plot_UID": "ESWW0070057",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 14,
+      "pair_counts": {
+        "24": 9,
+        "48": 9,
+        "72": 9
+      },
+      "total_pairs": 27,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070057_3",
+      "plot_UID": "ESWW0070057",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 14,
+      "pair_counts": {
+        "24": 9,
+        "48": 9,
+        "72": 9
+      },
+      "total_pairs": 27,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070057_4",
+      "plot_UID": "ESWW0070057",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 14,
+      "pair_counts": {
+        "24": 9,
+        "48": 9,
+        "72": 9
+      },
+      "total_pairs": 27,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070057_5",
+      "plot_UID": "ESWW0070057",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 13,
+      "pair_counts": {
+        "24": 7,
+        "48": 7,
+        "72": 8
+      },
+      "total_pairs": 22,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070057_6",
+      "plot_UID": "ESWW0070057",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 14,
+      "pair_counts": {
+        "24": 9,
+        "48": 9,
+        "72": 9
+      },
+      "total_pairs": 27,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070057_7",
+      "plot_UID": "ESWW0070057",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 6,
+      "pair_counts": {
+        "24": 3,
+        "48": 3,
+        "72": 3
+      },
+      "total_pairs": 9,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070057_8",
+      "plot_UID": "ESWW0070057",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 14,
+      "pair_counts": {
+        "24": 9,
+        "48": 9,
+        "72": 9
+      },
+      "total_pairs": 27,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070057_9",
+      "plot_UID": "ESWW0070057",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 13,
+      "pair_counts": {
+        "24": 8,
+        "48": 6,
+        "72": 7
+      },
+      "total_pairs": 21,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070060_1",
+      "plot_UID": "ESWW0070060",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 15,
+      "pair_counts": {
+        "24": 11,
+        "48": 11,
+        "72": 9
+      },
+      "total_pairs": 31,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070060_10",
+      "plot_UID": "ESWW0070060",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 15,
+      "pair_counts": {
+        "24": 11,
+        "48": 11,
+        "72": 9
+      },
+      "total_pairs": 31,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070060_2",
+      "plot_UID": "ESWW0070060",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 15,
+      "pair_counts": {
+        "24": 11,
+        "48": 11,
+        "72": 9
+      },
+      "total_pairs": 31,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070060_3",
+      "plot_UID": "ESWW0070060",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 15,
+      "pair_counts": {
+        "24": 11,
+        "48": 11,
+        "72": 9
+      },
+      "total_pairs": 31,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070060_4",
+      "plot_UID": "ESWW0070060",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 15,
+      "pair_counts": {
+        "24": 11,
+        "48": 11,
+        "72": 9
+      },
+      "total_pairs": 31,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070060_5",
+      "plot_UID": "ESWW0070060",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 15,
+      "pair_counts": {
+        "24": 11,
+        "48": 11,
+        "72": 9
+      },
+      "total_pairs": 31,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070060_6",
+      "plot_UID": "ESWW0070060",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 15,
+      "pair_counts": {
+        "24": 11,
+        "48": 11,
+        "72": 9
+      },
+      "total_pairs": 31,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070060_7",
+      "plot_UID": "ESWW0070060",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 15,
+      "pair_counts": {
+        "24": 11,
+        "48": 11,
+        "72": 9
+      },
+      "total_pairs": 31,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070060_8",
+      "plot_UID": "ESWW0070060",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 15,
+      "pair_counts": {
+        "24": 11,
+        "48": 11,
+        "72": 9
+      },
+      "total_pairs": 31,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070060_9",
+      "plot_UID": "ESWW0070060",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 12,
+      "pair_counts": {
+        "24": 7,
+        "48": 7,
+        "72": 6
+      },
+      "total_pairs": 20,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070064_1",
+      "plot_UID": "ESWW0070064",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 14,
+      "pair_counts": {
+        "24": 9,
+        "48": 9,
+        "72": 9
+      },
+      "total_pairs": 27,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070064_10",
+      "plot_UID": "ESWW0070064",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 14,
+      "pair_counts": {
+        "24": 9,
+        "48": 9,
+        "72": 9
+      },
+      "total_pairs": 27,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070064_2",
+      "plot_UID": "ESWW0070064",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 14,
+      "pair_counts": {
+        "24": 9,
+        "48": 9,
+        "72": 9
+      },
+      "total_pairs": 27,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070064_3",
+      "plot_UID": "ESWW0070064",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 14,
+      "pair_counts": {
+        "24": 9,
+        "48": 9,
+        "72": 9
+      },
+      "total_pairs": 27,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070064_4",
+      "plot_UID": "ESWW0070064",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 12,
+      "pair_counts": {
+        "24": 8,
+        "48": 6,
+        "72": 7
+      },
+      "total_pairs": 21,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070064_5",
+      "plot_UID": "ESWW0070064",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 13,
+      "pair_counts": {
+        "24": 9,
+        "48": 8,
+        "72": 8
+      },
+      "total_pairs": 25,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070064_6",
+      "plot_UID": "ESWW0070064",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 14,
+      "pair_counts": {
+        "24": 9,
+        "48": 9,
+        "72": 9
+      },
+      "total_pairs": 27,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070064_7",
+      "plot_UID": "ESWW0070064",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 13,
+      "pair_counts": {
+        "24": 8,
+        "48": 9,
+        "72": 9
+      },
+      "total_pairs": 26,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070064_9",
+      "plot_UID": "ESWW0070064",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 14,
+      "pair_counts": {
+        "24": 9,
+        "48": 6,
+        "72": 7
+      },
+      "total_pairs": 22,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070071_1",
+      "plot_UID": "ESWW0070071",
+      "year": 2023,
+      "trt": "0F0I",
+      "frame_count": 17,
+      "pair_counts": {
+        "24": 13,
+        "48": 10,
+        "72": 10
+      },
+      "total_pairs": 33,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070071_10",
+      "plot_UID": "ESWW0070071",
+      "year": 2023,
+      "trt": "0F0I",
+      "frame_count": 17,
+      "pair_counts": {
+        "24": 13,
+        "48": 10,
+        "72": 10
+      },
+      "total_pairs": 33,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070071_2",
+      "plot_UID": "ESWW0070071",
+      "year": 2023,
+      "trt": "0F0I",
+      "frame_count": 15,
+      "pair_counts": {
+        "24": 11,
+        "48": 9,
+        "72": 10
+      },
+      "total_pairs": 30,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070071_3",
+      "plot_UID": "ESWW0070071",
+      "year": 2023,
+      "trt": "0F0I",
+      "frame_count": 17,
+      "pair_counts": {
+        "24": 13,
+        "48": 10,
+        "72": 10
+      },
+      "total_pairs": 33,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070071_5",
+      "plot_UID": "ESWW0070071",
+      "year": 2023,
+      "trt": "0F0I",
+      "frame_count": 17,
+      "pair_counts": {
+        "24": 13,
+        "48": 10,
+        "72": 10
+      },
+      "total_pairs": 33,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070071_6",
+      "plot_UID": "ESWW0070071",
+      "year": 2023,
+      "trt": "0F0I",
+      "frame_count": 15,
+      "pair_counts": {
+        "24": 11,
+        "48": 9,
+        "72": 10
+      },
+      "total_pairs": 30,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070071_7",
+      "plot_UID": "ESWW0070071",
+      "year": 2023,
+      "trt": "0F0I",
+      "frame_count": 17,
+      "pair_counts": {
+        "24": 13,
+        "48": 10,
+        "72": 10
+      },
+      "total_pairs": 33,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070071_8",
+      "plot_UID": "ESWW0070071",
+      "year": 2023,
+      "trt": "0F0I",
+      "frame_count": 16,
+      "pair_counts": {
+        "24": 12,
+        "48": 7,
+        "72": 8
+      },
+      "total_pairs": 27,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070071_9",
+      "plot_UID": "ESWW0070071",
+      "year": 2023,
+      "trt": "0F0I",
+      "frame_count": 12,
+      "pair_counts": {
+        "24": 8,
+        "48": 7,
+        "72": 7
+      },
+      "total_pairs": 22,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070072_1",
+      "plot_UID": "ESWW0070072",
+      "year": 2023,
+      "trt": "FI2",
+      "frame_count": 17,
+      "pair_counts": {
+        "24": 13,
+        "48": 10,
+        "72": 10
+      },
+      "total_pairs": 33,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070072_10",
+      "plot_UID": "ESWW0070072",
+      "year": 2023,
+      "trt": "FI2",
+      "frame_count": 16,
+      "pair_counts": {
+        "24": 12,
+        "48": 9,
+        "72": 10
+      },
+      "total_pairs": 31,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070072_2",
+      "plot_UID": "ESWW0070072",
+      "year": 2023,
+      "trt": "FI2",
+      "frame_count": 15,
+      "pair_counts": {
+        "24": 11,
+        "48": 9,
+        "72": 10
+      },
+      "total_pairs": 30,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070072_3",
+      "plot_UID": "ESWW0070072",
+      "year": 2023,
+      "trt": "FI2",
+      "frame_count": 16,
+      "pair_counts": {
+        "24": 11,
+        "48": 10,
+        "72": 11
+      },
+      "total_pairs": 32,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070072_4",
+      "plot_UID": "ESWW0070072",
+      "year": 2023,
+      "trt": "FI2",
+      "frame_count": 17,
+      "pair_counts": {
+        "24": 12,
+        "48": 10,
+        "72": 11
+      },
+      "total_pairs": 33,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070072_5",
+      "plot_UID": "ESWW0070072",
+      "year": 2023,
+      "trt": "FI2",
+      "frame_count": 14,
+      "pair_counts": {
+        "24": 10,
+        "48": 8,
+        "72": 8
+      },
+      "total_pairs": 26,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070072_6",
+      "plot_UID": "ESWW0070072",
+      "year": 2023,
+      "trt": "FI2",
+      "frame_count": 8,
+      "pair_counts": {
+        "24": 6,
+        "48": 4,
+        "72": 4
+      },
+      "total_pairs": 14,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070072_7",
+      "plot_UID": "ESWW0070072",
+      "year": 2023,
+      "trt": "FI2",
+      "frame_count": 17,
+      "pair_counts": {
+        "24": 13,
+        "48": 10,
+        "72": 10
+      },
+      "total_pairs": 33,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070072_8",
+      "plot_UID": "ESWW0070072",
+      "year": 2023,
+      "trt": "FI2",
+      "frame_count": 17,
+      "pair_counts": {
+        "24": 13,
+        "48": 10,
+        "72": 10
+      },
+      "total_pairs": 33,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070072_9",
+      "plot_UID": "ESWW0070072",
+      "year": 2023,
+      "trt": "FI2",
+      "frame_count": 17,
+      "pair_counts": {
+        "24": 13,
+        "48": 10,
+        "72": 10
+      },
+      "total_pairs": 33,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070075_1",
+      "plot_UID": "ESWW0070075",
+      "year": 2023,
+      "trt": "FI2",
+      "frame_count": 7,
+      "pair_counts": {
+        "24": 5,
+        "48": 3,
+        "72": 2
+      },
+      "total_pairs": 10,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070075_10",
+      "plot_UID": "ESWW0070075",
+      "year": 2023,
+      "trt": "FI2",
+      "frame_count": 6,
+      "pair_counts": {
+        "24": 4,
+        "48": 2,
+        "72": 2
+      },
+      "total_pairs": 8,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070075_2",
+      "plot_UID": "ESWW0070075",
+      "year": 2023,
+      "trt": "FI2",
+      "frame_count": 7,
+      "pair_counts": {
+        "24": 5,
+        "48": 3,
+        "72": 2
+      },
+      "total_pairs": 10,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070075_3",
+      "plot_UID": "ESWW0070075",
+      "year": 2023,
+      "trt": "FI2",
+      "frame_count": 7,
+      "pair_counts": {
+        "24": 5,
+        "48": 3,
+        "72": 2
+      },
+      "total_pairs": 10,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070075_4",
+      "plot_UID": "ESWW0070075",
+      "year": 2023,
+      "trt": "FI2",
+      "frame_count": 7,
+      "pair_counts": {
+        "24": 5,
+        "48": 3,
+        "72": 2
+      },
+      "total_pairs": 10,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070075_5",
+      "plot_UID": "ESWW0070075",
+      "year": 2023,
+      "trt": "FI2",
+      "frame_count": 7,
+      "pair_counts": {
+        "24": 5,
+        "48": 3,
+        "72": 2
+      },
+      "total_pairs": 10,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070075_6",
+      "plot_UID": "ESWW0070075",
+      "year": 2023,
+      "trt": "FI2",
+      "frame_count": 7,
+      "pair_counts": {
+        "24": 5,
+        "48": 3,
+        "72": 2
+      },
+      "total_pairs": 10,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070075_7",
+      "plot_UID": "ESWW0070075",
+      "year": 2023,
+      "trt": "FI2",
+      "frame_count": 7,
+      "pair_counts": {
+        "24": 5,
+        "48": 3,
+        "72": 2
+      },
+      "total_pairs": 10,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070075_8",
+      "plot_UID": "ESWW0070075",
+      "year": 2023,
+      "trt": "FI2",
+      "frame_count": 5,
+      "pair_counts": {
+        "24": 3,
+        "48": 2,
+        "72": 2
+      },
+      "total_pairs": 7,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070075_9",
+      "plot_UID": "ESWW0070075",
+      "year": 2023,
+      "trt": "FI2",
+      "frame_count": 7,
+      "pair_counts": {
+        "24": 5,
+        "48": 3,
+        "72": 2
+      },
+      "total_pairs": 10,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070087_1",
+      "plot_UID": "ESWW0070087",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 16,
+      "pair_counts": {
+        "24": 10,
+        "48": 12,
+        "72": 10
+      },
+      "total_pairs": 32,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070087_10",
+      "plot_UID": "ESWW0070087",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 15,
+      "pair_counts": {
+        "24": 10,
+        "48": 11,
+        "72": 9
+      },
+      "total_pairs": 30,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070087_2",
+      "plot_UID": "ESWW0070087",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 15,
+      "pair_counts": {
+        "24": 10,
+        "48": 11,
+        "72": 9
+      },
+      "total_pairs": 30,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070087_3",
+      "plot_UID": "ESWW0070087",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 14,
+      "pair_counts": {
+        "24": 9,
+        "48": 10,
+        "72": 9
+      },
+      "total_pairs": 28,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070087_4",
+      "plot_UID": "ESWW0070087",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 15,
+      "pair_counts": {
+        "24": 10,
+        "48": 11,
+        "72": 9
+      },
+      "total_pairs": 30,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070087_5",
+      "plot_UID": "ESWW0070087",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 15,
+      "pair_counts": {
+        "24": 10,
+        "48": 11,
+        "72": 9
+      },
+      "total_pairs": 30,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070087_6",
+      "plot_UID": "ESWW0070087",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 15,
+      "pair_counts": {
+        "24": 10,
+        "48": 11,
+        "72": 9
+      },
+      "total_pairs": 30,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070087_7",
+      "plot_UID": "ESWW0070087",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 15,
+      "pair_counts": {
+        "24": 10,
+        "48": 11,
+        "72": 9
+      },
+      "total_pairs": 30,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070087_8",
+      "plot_UID": "ESWW0070087",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 15,
+      "pair_counts": {
+        "24": 10,
+        "48": 11,
+        "72": 9
+      },
+      "total_pairs": 30,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070087_9",
+      "plot_UID": "ESWW0070087",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 15,
+      "pair_counts": {
+        "24": 10,
+        "48": 11,
+        "72": 9
+      },
+      "total_pairs": 30,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070094_1",
+      "plot_UID": "ESWW0070094",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 14,
+      "pair_counts": {
+        "24": 9,
+        "48": 9,
+        "72": 7
+      },
+      "total_pairs": 25,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070094_10",
+      "plot_UID": "ESWW0070094",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 15,
+      "pair_counts": {
+        "24": 10,
+        "48": 11,
+        "72": 9
+      },
+      "total_pairs": 30,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070094_2",
+      "plot_UID": "ESWW0070094",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 14,
+      "pair_counts": {
+        "24": 8,
+        "48": 9,
+        "72": 7
+      },
+      "total_pairs": 24,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070094_3",
+      "plot_UID": "ESWW0070094",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 15,
+      "pair_counts": {
+        "24": 10,
+        "48": 11,
+        "72": 9
+      },
+      "total_pairs": 30,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070094_4",
+      "plot_UID": "ESWW0070094",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 15,
+      "pair_counts": {
+        "24": 10,
+        "48": 11,
+        "72": 9
+      },
+      "total_pairs": 30,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070094_5",
+      "plot_UID": "ESWW0070094",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 15,
+      "pair_counts": {
+        "24": 10,
+        "48": 11,
+        "72": 9
+      },
+      "total_pairs": 30,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070094_6",
+      "plot_UID": "ESWW0070094",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 15,
+      "pair_counts": {
+        "24": 10,
+        "48": 11,
+        "72": 9
+      },
+      "total_pairs": 30,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070094_7",
+      "plot_UID": "ESWW0070094",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 15,
+      "pair_counts": {
+        "24": 10,
+        "48": 11,
+        "72": 9
+      },
+      "total_pairs": 30,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070094_8",
+      "plot_UID": "ESWW0070094",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 15,
+      "pair_counts": {
+        "24": 10,
+        "48": 11,
+        "72": 9
+      },
+      "total_pairs": 30,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070094_9",
+      "plot_UID": "ESWW0070094",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 14,
+      "pair_counts": {
+        "24": 8,
+        "48": 11,
+        "72": 8
+      },
+      "total_pairs": 27,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070105_1",
+      "plot_UID": "ESWW0070105",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 14,
+      "pair_counts": {
+        "24": 8,
+        "48": 11,
+        "72": 8
+      },
+      "total_pairs": 27,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070105_10",
+      "plot_UID": "ESWW0070105",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 15,
+      "pair_counts": {
+        "24": 10,
+        "48": 11,
+        "72": 9
+      },
+      "total_pairs": 30,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070105_2",
+      "plot_UID": "ESWW0070105",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 15,
+      "pair_counts": {
+        "24": 10,
+        "48": 11,
+        "72": 9
+      },
+      "total_pairs": 30,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070105_3",
+      "plot_UID": "ESWW0070105",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 15,
+      "pair_counts": {
+        "24": 10,
+        "48": 11,
+        "72": 9
+      },
+      "total_pairs": 30,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070105_4",
+      "plot_UID": "ESWW0070105",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 15,
+      "pair_counts": {
+        "24": 10,
+        "48": 11,
+        "72": 9
+      },
+      "total_pairs": 30,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070105_5",
+      "plot_UID": "ESWW0070105",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 15,
+      "pair_counts": {
+        "24": 10,
+        "48": 11,
+        "72": 9
+      },
+      "total_pairs": 30,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070105_6",
+      "plot_UID": "ESWW0070105",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 15,
+      "pair_counts": {
+        "24": 10,
+        "48": 11,
+        "72": 9
+      },
+      "total_pairs": 30,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070105_7",
+      "plot_UID": "ESWW0070105",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 14,
+      "pair_counts": {
+        "24": 9,
+        "48": 10,
+        "72": 9
+      },
+      "total_pairs": 28,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070105_8",
+      "plot_UID": "ESWW0070105",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 15,
+      "pair_counts": {
+        "24": 10,
+        "48": 11,
+        "72": 9
+      },
+      "total_pairs": 30,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070105_9",
+      "plot_UID": "ESWW0070105",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 15,
+      "pair_counts": {
+        "24": 10,
+        "48": 11,
+        "72": 9
+      },
+      "total_pairs": 30,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070112_1",
+      "plot_UID": "ESWW0070112",
+      "year": 2023,
+      "trt": "FI2",
+      "frame_count": 15,
+      "pair_counts": {
+        "24": 10,
+        "48": 7,
+        "72": 8
+      },
+      "total_pairs": 25,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070112_10",
+      "plot_UID": "ESWW0070112",
+      "year": 2023,
+      "trt": "FI2",
+      "frame_count": 15,
+      "pair_counts": {
+        "24": 11,
+        "48": 9,
+        "72": 10
+      },
+      "total_pairs": 30,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070112_2",
+      "plot_UID": "ESWW0070112",
+      "year": 2023,
+      "trt": "FI2",
+      "frame_count": 17,
+      "pair_counts": {
+        "24": 13,
+        "48": 10,
+        "72": 10
+      },
+      "total_pairs": 33,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070112_3",
+      "plot_UID": "ESWW0070112",
+      "year": 2023,
+      "trt": "FI2",
+      "frame_count": 17,
+      "pair_counts": {
+        "24": 13,
+        "48": 10,
+        "72": 10
+      },
+      "total_pairs": 33,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070112_4",
+      "plot_UID": "ESWW0070112",
+      "year": 2023,
+      "trt": "FI2",
+      "frame_count": 17,
+      "pair_counts": {
+        "24": 13,
+        "48": 10,
+        "72": 10
+      },
+      "total_pairs": 33,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070112_5",
+      "plot_UID": "ESWW0070112",
+      "year": 2023,
+      "trt": "FI2",
+      "frame_count": 17,
+      "pair_counts": {
+        "24": 13,
+        "48": 10,
+        "72": 10
+      },
+      "total_pairs": 33,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070112_6",
+      "plot_UID": "ESWW0070112",
+      "year": 2023,
+      "trt": "FI2",
+      "frame_count": 18,
+      "pair_counts": {
+        "24": 13,
+        "48": 10,
+        "72": 10
+      },
+      "total_pairs": 33,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070112_7",
+      "plot_UID": "ESWW0070112",
+      "year": 2023,
+      "trt": "FI2",
+      "frame_count": 17,
+      "pair_counts": {
+        "24": 13,
+        "48": 10,
+        "72": 10
+      },
+      "total_pairs": 33,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070112_8",
+      "plot_UID": "ESWW0070112",
+      "year": 2023,
+      "trt": "FI2",
+      "frame_count": 16,
+      "pair_counts": {
+        "24": 12,
+        "48": 9,
+        "72": 10
+      },
+      "total_pairs": 31,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070112_9",
+      "plot_UID": "ESWW0070112",
+      "year": 2023,
+      "trt": "FI2",
+      "frame_count": 16,
+      "pair_counts": {
+        "24": 11,
+        "48": 9,
+        "72": 8
+      },
+      "total_pairs": 28,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070121_1",
+      "plot_UID": "ESWW0070121",
+      "year": 2023,
+      "trt": "F0I",
+      "frame_count": 17,
+      "pair_counts": {
+        "24": 13,
+        "48": 11,
+        "72": 10
+      },
+      "total_pairs": 34,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070121_10",
+      "plot_UID": "ESWW0070121",
+      "year": 2023,
+      "trt": "F0I",
+      "frame_count": 5,
+      "pair_counts": {
+        "24": 3,
+        "48": 1,
+        "72": 1
+      },
+      "total_pairs": 5,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070121_2",
+      "plot_UID": "ESWW0070121",
+      "year": 2023,
+      "trt": "F0I",
+      "frame_count": 16,
+      "pair_counts": {
+        "24": 12,
+        "48": 9,
+        "72": 9
+      },
+      "total_pairs": 30,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070121_3",
+      "plot_UID": "ESWW0070121",
+      "year": 2023,
+      "trt": "F0I",
+      "frame_count": 14,
+      "pair_counts": {
+        "24": 11,
+        "48": 10,
+        "72": 9
+      },
+      "total_pairs": 30,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070121_4",
+      "plot_UID": "ESWW0070121",
+      "year": 2023,
+      "trt": "F0I",
+      "frame_count": 16,
+      "pair_counts": {
+        "24": 12,
+        "48": 9,
+        "72": 8
+      },
+      "total_pairs": 29,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070121_5",
+      "plot_UID": "ESWW0070121",
+      "year": 2023,
+      "trt": "F0I",
+      "frame_count": 17,
+      "pair_counts": {
+        "24": 13,
+        "48": 11,
+        "72": 10
+      },
+      "total_pairs": 34,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070121_6",
+      "plot_UID": "ESWW0070121",
+      "year": 2023,
+      "trt": "F0I",
+      "frame_count": 11,
+      "pair_counts": {
+        "24": 7,
+        "48": 7,
+        "72": 6
+      },
+      "total_pairs": 20,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070121_7",
+      "plot_UID": "ESWW0070121",
+      "year": 2023,
+      "trt": "F0I",
+      "frame_count": 15,
+      "pair_counts": {
+        "24": 11,
+        "48": 10,
+        "72": 10
+      },
+      "total_pairs": 31,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070121_8",
+      "plot_UID": "ESWW0070121",
+      "year": 2023,
+      "trt": "F0I",
+      "frame_count": 15,
+      "pair_counts": {
+        "24": 9,
+        "48": 6,
+        "72": 9
+      },
+      "total_pairs": 24,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070121_9",
+      "plot_UID": "ESWW0070121",
+      "year": 2023,
+      "trt": "F0I",
+      "frame_count": 9,
+      "pair_counts": {
+        "24": 6,
+        "48": 5,
+        "72": 5
+      },
+      "total_pairs": 16,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070132_1",
+      "plot_UID": "ESWW0070132",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 17,
+      "pair_counts": {
+        "24": 13,
+        "48": 10,
+        "72": 10
+      },
+      "total_pairs": 33,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070132_10",
+      "plot_UID": "ESWW0070132",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 17,
+      "pair_counts": {
+        "24": 13,
+        "48": 10,
+        "72": 11
+      },
+      "total_pairs": 34,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070132_2",
+      "plot_UID": "ESWW0070132",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 12,
+      "pair_counts": {
+        "24": 9,
+        "48": 7,
+        "72": 7
+      },
+      "total_pairs": 23,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070132_3",
+      "plot_UID": "ESWW0070132",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 17,
+      "pair_counts": {
+        "24": 13,
+        "48": 10,
+        "72": 10
+      },
+      "total_pairs": 33,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070132_4",
+      "plot_UID": "ESWW0070132",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 17,
+      "pair_counts": {
+        "24": 13,
+        "48": 10,
+        "72": 10
+      },
+      "total_pairs": 33,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070132_5",
+      "plot_UID": "ESWW0070132",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 16,
+      "pair_counts": {
+        "24": 11,
+        "48": 9,
+        "72": 9
+      },
+      "total_pairs": 29,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070132_6",
+      "plot_UID": "ESWW0070132",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 11,
+      "pair_counts": {
+        "24": 8,
+        "48": 6,
+        "72": 6
+      },
+      "total_pairs": 20,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070132_7",
+      "plot_UID": "ESWW0070132",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 14,
+      "pair_counts": {
+        "24": 11,
+        "48": 9,
+        "72": 9
+      },
+      "total_pairs": 29,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070132_8",
+      "plot_UID": "ESWW0070132",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 16,
+      "pair_counts": {
+        "24": 11,
+        "48": 8,
+        "72": 9
+      },
+      "total_pairs": 28,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070132_9",
+      "plot_UID": "ESWW0070132",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 17,
+      "pair_counts": {
+        "24": 13,
+        "48": 10,
+        "72": 10
+      },
+      "total_pairs": 33,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070141_1",
+      "plot_UID": "ESWW0070141",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 14,
+      "pair_counts": {
+        "24": 9,
+        "48": 9,
+        "72": 9
+      },
+      "total_pairs": 27,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070141_10",
+      "plot_UID": "ESWW0070141",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 14,
+      "pair_counts": {
+        "24": 9,
+        "48": 9,
+        "72": 9
+      },
+      "total_pairs": 27,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070141_2",
+      "plot_UID": "ESWW0070141",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 14,
+      "pair_counts": {
+        "24": 9,
+        "48": 9,
+        "72": 9
+      },
+      "total_pairs": 27,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070141_3",
+      "plot_UID": "ESWW0070141",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 13,
+      "pair_counts": {
+        "24": 8,
+        "48": 7,
+        "72": 8
+      },
+      "total_pairs": 23,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070141_4",
+      "plot_UID": "ESWW0070141",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 11,
+      "pair_counts": {
+        "24": 7,
+        "48": 7,
+        "72": 7
+      },
+      "total_pairs": 21,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070141_5",
+      "plot_UID": "ESWW0070141",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 14,
+      "pair_counts": {
+        "24": 9,
+        "48": 9,
+        "72": 9
+      },
+      "total_pairs": 27,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070141_6",
+      "plot_UID": "ESWW0070141",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 14,
+      "pair_counts": {
+        "24": 9,
+        "48": 9,
+        "72": 9
+      },
+      "total_pairs": 27,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070141_7",
+      "plot_UID": "ESWW0070141",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 14,
+      "pair_counts": {
+        "24": 9,
+        "48": 9,
+        "72": 9
+      },
+      "total_pairs": 27,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070141_8",
+      "plot_UID": "ESWW0070141",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 14,
+      "pair_counts": {
+        "24": 9,
+        "48": 9,
+        "72": 9
+      },
+      "total_pairs": 27,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070141_9",
+      "plot_UID": "ESWW0070141",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 14,
+      "pair_counts": {
+        "24": 9,
+        "48": 9,
+        "72": 9
+      },
+      "total_pairs": 27,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070144_1",
+      "plot_UID": "ESWW0070144",
+      "year": 2023,
+      "trt": "FI2",
+      "frame_count": 14,
+      "pair_counts": {
+        "24": 10,
+        "48": 6,
+        "72": 7
+      },
+      "total_pairs": 23,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070144_10",
+      "plot_UID": "ESWW0070144",
+      "year": 2023,
+      "trt": "FI2",
+      "frame_count": 8,
+      "pair_counts": {
+        "24": 4,
+        "48": 2,
+        "72": 2
+      },
+      "total_pairs": 8,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070144_2",
+      "plot_UID": "ESWW0070144",
+      "year": 2023,
+      "trt": "FI2",
+      "frame_count": 12,
+      "pair_counts": {
+        "24": 9,
+        "48": 6,
+        "72": 6
+      },
+      "total_pairs": 21,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070144_3",
+      "plot_UID": "ESWW0070144",
+      "year": 2023,
+      "trt": "FI2",
+      "frame_count": 13,
+      "pair_counts": {
+        "24": 9,
+        "48": 6,
+        "72": 7
+      },
+      "total_pairs": 22,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070144_4",
+      "plot_UID": "ESWW0070144",
+      "year": 2023,
+      "trt": "FI2",
+      "frame_count": 16,
+      "pair_counts": {
+        "24": 12,
+        "48": 8,
+        "72": 8
+      },
+      "total_pairs": 28,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070144_5",
+      "plot_UID": "ESWW0070144",
+      "year": 2023,
+      "trt": "FI2",
+      "frame_count": 15,
+      "pair_counts": {
+        "24": 11,
+        "48": 7,
+        "72": 7
+      },
+      "total_pairs": 25,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070144_6",
+      "plot_UID": "ESWW0070144",
+      "year": 2023,
+      "trt": "FI2",
+      "frame_count": 12,
+      "pair_counts": {
+        "24": 9,
+        "48": 6,
+        "72": 6
+      },
+      "total_pairs": 21,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070144_7",
+      "plot_UID": "ESWW0070144",
+      "year": 2023,
+      "trt": "FI2",
+      "frame_count": 12,
+      "pair_counts": {
+        "24": 9,
+        "48": 6,
+        "72": 6
+      },
+      "total_pairs": 21,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070144_8",
+      "plot_UID": "ESWW0070144",
+      "year": 2023,
+      "trt": "FI2",
+      "frame_count": 10,
+      "pair_counts": {
+        "24": 7,
+        "48": 4,
+        "72": 4
+      },
+      "total_pairs": 15,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070144_9",
+      "plot_UID": "ESWW0070144",
+      "year": 2023,
+      "trt": "FI2",
+      "frame_count": 9,
+      "pair_counts": {
+        "24": 5,
+        "48": 3,
+        "72": 3
+      },
+      "total_pairs": 11,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070158_1",
+      "plot_UID": "ESWW0070158",
+      "year": 2023,
+      "trt": "FI2",
+      "frame_count": 6,
+      "pair_counts": {
+        "24": 3,
+        "48": 2,
+        "72": 2
+      },
+      "total_pairs": 7,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070158_10",
+      "plot_UID": "ESWW0070158",
+      "year": 2023,
+      "trt": "FI2",
+      "frame_count": 7,
+      "pair_counts": {
+        "24": 5,
+        "48": 3,
+        "72": 2
+      },
+      "total_pairs": 10,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070158_2",
+      "plot_UID": "ESWW0070158",
+      "year": 2023,
+      "trt": "FI2",
+      "frame_count": 6,
+      "pair_counts": {
+        "24": 4,
+        "48": 2,
+        "72": 1
+      },
+      "total_pairs": 7,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070158_3",
+      "plot_UID": "ESWW0070158",
+      "year": 2023,
+      "trt": "FI2",
+      "frame_count": 7,
+      "pair_counts": {
+        "24": 5,
+        "48": 3,
+        "72": 2
+      },
+      "total_pairs": 10,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070158_4",
+      "plot_UID": "ESWW0070158",
+      "year": 2023,
+      "trt": "FI2",
+      "frame_count": 4,
+      "pair_counts": {
+        "24": 3,
+        "48": 2,
+        "72": 1
+      },
+      "total_pairs": 6,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070158_5",
+      "plot_UID": "ESWW0070158",
+      "year": 2023,
+      "trt": "FI2",
+      "frame_count": 7,
+      "pair_counts": {
+        "24": 5,
+        "48": 3,
+        "72": 2
+      },
+      "total_pairs": 10,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070158_6",
+      "plot_UID": "ESWW0070158",
+      "year": 2023,
+      "trt": "FI2",
+      "frame_count": 7,
+      "pair_counts": {
+        "24": 5,
+        "48": 3,
+        "72": 2
+      },
+      "total_pairs": 10,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070158_7",
+      "plot_UID": "ESWW0070158",
+      "year": 2023,
+      "trt": "FI2",
+      "frame_count": 7,
+      "pair_counts": {
+        "24": 5,
+        "48": 3,
+        "72": 2
+      },
+      "total_pairs": 10,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070158_8",
+      "plot_UID": "ESWW0070158",
+      "year": 2023,
+      "trt": "FI2",
+      "frame_count": 7,
+      "pair_counts": {
+        "24": 5,
+        "48": 3,
+        "72": 2
+      },
+      "total_pairs": 10,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070158_9",
+      "plot_UID": "ESWW0070158",
+      "year": 2023,
+      "trt": "FI2",
+      "frame_count": 8,
+      "pair_counts": {
+        "24": 6,
+        "48": 4,
+        "72": 3
+      },
+      "total_pairs": 13,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070165_1",
+      "plot_UID": "ESWW0070165",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 15,
+      "pair_counts": {
+        "24": 9,
+        "48": 9,
+        "72": 9
+      },
+      "total_pairs": 27,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070165_10",
+      "plot_UID": "ESWW0070165",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 15,
+      "pair_counts": {
+        "24": 9,
+        "48": 9,
+        "72": 9
+      },
+      "total_pairs": 27,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070165_2",
+      "plot_UID": "ESWW0070165",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 15,
+      "pair_counts": {
+        "24": 9,
+        "48": 9,
+        "72": 9
+      },
+      "total_pairs": 27,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070165_3",
+      "plot_UID": "ESWW0070165",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 12,
+      "pair_counts": {
+        "24": 7,
+        "48": 6,
+        "72": 7
+      },
+      "total_pairs": 20,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070165_4",
+      "plot_UID": "ESWW0070165",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 15,
+      "pair_counts": {
+        "24": 9,
+        "48": 9,
+        "72": 9
+      },
+      "total_pairs": 27,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070165_5",
+      "plot_UID": "ESWW0070165",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 15,
+      "pair_counts": {
+        "24": 8,
+        "48": 8,
+        "72": 6
+      },
+      "total_pairs": 22,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070165_6",
+      "plot_UID": "ESWW0070165",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 15,
+      "pair_counts": {
+        "24": 9,
+        "48": 9,
+        "72": 9
+      },
+      "total_pairs": 27,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070165_7",
+      "plot_UID": "ESWW0070165",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 15,
+      "pair_counts": {
+        "24": 9,
+        "48": 9,
+        "72": 9
+      },
+      "total_pairs": 27,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070165_8",
+      "plot_UID": "ESWW0070165",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 15,
+      "pair_counts": {
+        "24": 9,
+        "48": 9,
+        "72": 9
+      },
+      "total_pairs": 27,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070165_9",
+      "plot_UID": "ESWW0070165",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 15,
+      "pair_counts": {
+        "24": 9,
+        "48": 9,
+        "72": 9
+      },
+      "total_pairs": 27,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070172_1",
+      "plot_UID": "ESWW0070172",
+      "year": 2023,
+      "trt": "FI2",
+      "frame_count": 14,
+      "pair_counts": {
+        "24": 11,
+        "48": 9,
+        "72": 9
+      },
+      "total_pairs": 29,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070172_10",
+      "plot_UID": "ESWW0070172",
+      "year": 2023,
+      "trt": "FI2",
+      "frame_count": 12,
+      "pair_counts": {
+        "24": 9,
+        "48": 7,
+        "72": 7
+      },
+      "total_pairs": 23,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070172_2",
+      "plot_UID": "ESWW0070172",
+      "year": 2023,
+      "trt": "FI2",
+      "frame_count": 6,
+      "pair_counts": {
+        "24": 4,
+        "48": 2,
+        "72": 2
+      },
+      "total_pairs": 8,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070172_3",
+      "plot_UID": "ESWW0070172",
+      "year": 2023,
+      "trt": "FI2",
+      "frame_count": 12,
+      "pair_counts": {
+        "24": 9,
+        "48": 7,
+        "72": 7
+      },
+      "total_pairs": 23,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070172_4",
+      "plot_UID": "ESWW0070172",
+      "year": 2023,
+      "trt": "FI2",
+      "frame_count": 8,
+      "pair_counts": {
+        "24": 6,
+        "48": 4,
+        "72": 4
+      },
+      "total_pairs": 14,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070172_5",
+      "plot_UID": "ESWW0070172",
+      "year": 2023,
+      "trt": "FI2",
+      "frame_count": 12,
+      "pair_counts": {
+        "24": 9,
+        "48": 7,
+        "72": 7
+      },
+      "total_pairs": 23,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070172_6",
+      "plot_UID": "ESWW0070172",
+      "year": 2023,
+      "trt": "FI2",
+      "frame_count": 7,
+      "pair_counts": {
+        "24": 5,
+        "48": 3,
+        "72": 3
+      },
+      "total_pairs": 11,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070172_7",
+      "plot_UID": "ESWW0070172",
+      "year": 2023,
+      "trt": "FI2",
+      "frame_count": 17,
+      "pair_counts": {
+        "24": 13,
+        "48": 10,
+        "72": 10
+      },
+      "total_pairs": 33,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070172_8",
+      "plot_UID": "ESWW0070172",
+      "year": 2023,
+      "trt": "FI2",
+      "frame_count": 10,
+      "pair_counts": {
+        "24": 7,
+        "48": 5,
+        "72": 6
+      },
+      "total_pairs": 18,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070172_9",
+      "plot_UID": "ESWW0070172",
+      "year": 2023,
+      "trt": "FI2",
+      "frame_count": 11,
+      "pair_counts": {
+        "24": 7,
+        "48": 6,
+        "72": 6
+      },
+      "total_pairs": 19,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070173_1",
+      "plot_UID": "ESWW0070173",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 16,
+      "pair_counts": {
+        "24": 10,
+        "48": 11,
+        "72": 9
+      },
+      "total_pairs": 30,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070173_10",
+      "plot_UID": "ESWW0070173",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 16,
+      "pair_counts": {
+        "24": 10,
+        "48": 11,
+        "72": 9
+      },
+      "total_pairs": 30,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070173_2",
+      "plot_UID": "ESWW0070173",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 16,
+      "pair_counts": {
+        "24": 10,
+        "48": 11,
+        "72": 9
+      },
+      "total_pairs": 30,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070173_3",
+      "plot_UID": "ESWW0070173",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 16,
+      "pair_counts": {
+        "24": 10,
+        "48": 11,
+        "72": 9
+      },
+      "total_pairs": 30,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070173_4",
+      "plot_UID": "ESWW0070173",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 17,
+      "pair_counts": {
+        "24": 10,
+        "48": 11,
+        "72": 9
+      },
+      "total_pairs": 30,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070173_5",
+      "plot_UID": "ESWW0070173",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 16,
+      "pair_counts": {
+        "24": 10,
+        "48": 11,
+        "72": 9
+      },
+      "total_pairs": 30,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070173_6",
+      "plot_UID": "ESWW0070173",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 17,
+      "pair_counts": {
+        "24": 11,
+        "48": 12,
+        "72": 10
+      },
+      "total_pairs": 33,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070173_7",
+      "plot_UID": "ESWW0070173",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 16,
+      "pair_counts": {
+        "24": 10,
+        "48": 11,
+        "72": 9
+      },
+      "total_pairs": 30,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070173_8",
+      "plot_UID": "ESWW0070173",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 16,
+      "pair_counts": {
+        "24": 10,
+        "48": 11,
+        "72": 9
+      },
+      "total_pairs": 30,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070173_9",
+      "plot_UID": "ESWW0070173",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 14,
+      "pair_counts": {
+        "24": 9,
+        "48": 10,
+        "72": 9
+      },
+      "total_pairs": 28,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070180_1",
+      "plot_UID": "ESWW0070180",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 14,
+      "pair_counts": {
+        "24": 9,
+        "48": 10,
+        "72": 9
+      },
+      "total_pairs": 28,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070180_10",
+      "plot_UID": "ESWW0070180",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 16,
+      "pair_counts": {
+        "24": 10,
+        "48": 11,
+        "72": 9
+      },
+      "total_pairs": 30,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070180_2",
+      "plot_UID": "ESWW0070180",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 14,
+      "pair_counts": {
+        "24": 7,
+        "48": 8,
+        "72": 6
+      },
+      "total_pairs": 21,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070180_3",
+      "plot_UID": "ESWW0070180",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 15,
+      "pair_counts": {
+        "24": 10,
+        "48": 9,
+        "72": 8
+      },
+      "total_pairs": 27,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070180_4",
+      "plot_UID": "ESWW0070180",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 16,
+      "pair_counts": {
+        "24": 10,
+        "48": 11,
+        "72": 9
+      },
+      "total_pairs": 30,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070180_5",
+      "plot_UID": "ESWW0070180",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 17,
+      "pair_counts": {
+        "24": 10,
+        "48": 12,
+        "72": 10
+      },
+      "total_pairs": 32,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070180_6",
+      "plot_UID": "ESWW0070180",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 15,
+      "pair_counts": {
+        "24": 9,
+        "48": 8,
+        "72": 7
+      },
+      "total_pairs": 24,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070180_7",
+      "plot_UID": "ESWW0070180",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 16,
+      "pair_counts": {
+        "24": 10,
+        "48": 11,
+        "72": 9
+      },
+      "total_pairs": 30,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070180_8",
+      "plot_UID": "ESWW0070180",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 16,
+      "pair_counts": {
+        "24": 10,
+        "48": 11,
+        "72": 9
+      },
+      "total_pairs": 30,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070180_9",
+      "plot_UID": "ESWW0070180",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 16,
+      "pair_counts": {
+        "24": 10,
+        "48": 11,
+        "72": 9
+      },
+      "total_pairs": 30,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070183_1",
+      "plot_UID": "ESWW0070183",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 16,
+      "pair_counts": {
+        "24": 10,
+        "48": 11,
+        "72": 9
+      },
+      "total_pairs": 30,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070183_10",
+      "plot_UID": "ESWW0070183",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 16,
+      "pair_counts": {
+        "24": 10,
+        "48": 11,
+        "72": 9
+      },
+      "total_pairs": 30,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070183_2",
+      "plot_UID": "ESWW0070183",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 16,
+      "pair_counts": {
+        "24": 10,
+        "48": 11,
+        "72": 9
+      },
+      "total_pairs": 30,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070183_3",
+      "plot_UID": "ESWW0070183",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 16,
+      "pair_counts": {
+        "24": 10,
+        "48": 11,
+        "72": 9
+      },
+      "total_pairs": 30,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070183_4",
+      "plot_UID": "ESWW0070183",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 13,
+      "pair_counts": {
+        "24": 9,
+        "48": 8,
+        "72": 8
+      },
+      "total_pairs": 25,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070183_5",
+      "plot_UID": "ESWW0070183",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 17,
+      "pair_counts": {
+        "24": 10,
+        "48": 11,
+        "72": 9
+      },
+      "total_pairs": 30,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070183_6",
+      "plot_UID": "ESWW0070183",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 15,
+      "pair_counts": {
+        "24": 7,
+        "48": 11,
+        "72": 9
+      },
+      "total_pairs": 27,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070183_7",
+      "plot_UID": "ESWW0070183",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 15,
+      "pair_counts": {
+        "24": 10,
+        "48": 10,
+        "72": 8
+      },
+      "total_pairs": 28,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070183_8",
+      "plot_UID": "ESWW0070183",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 9,
+      "pair_counts": {
+        "24": 6,
+        "48": 6,
+        "72": 5
+      },
+      "total_pairs": 17,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070183_9",
+      "plot_UID": "ESWW0070183",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 15,
+      "pair_counts": {
+        "24": 9,
+        "48": 11,
+        "72": 7
+      },
+      "total_pairs": 27,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070194_1",
+      "plot_UID": "ESWW0070194",
+      "year": 2023,
+      "trt": "F0I",
+      "frame_count": 16,
+      "pair_counts": {
+        "24": 11,
+        "48": 9,
+        "72": 8
+      },
+      "total_pairs": 28,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070194_10",
+      "plot_UID": "ESWW0070194",
+      "year": 2023,
+      "trt": "F0I",
+      "frame_count": 16,
+      "pair_counts": {
+        "24": 12,
+        "48": 9,
+        "72": 10
+      },
+      "total_pairs": 31,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070194_2",
+      "plot_UID": "ESWW0070194",
+      "year": 2023,
+      "trt": "F0I",
+      "frame_count": 14,
+      "pair_counts": {
+        "24": 8,
+        "48": 8,
+        "72": 6
+      },
+      "total_pairs": 22,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070194_3",
+      "plot_UID": "ESWW0070194",
+      "year": 2023,
+      "trt": "F0I",
+      "frame_count": 16,
+      "pair_counts": {
+        "24": 11,
+        "48": 9,
+        "72": 8
+      },
+      "total_pairs": 28,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070194_4",
+      "plot_UID": "ESWW0070194",
+      "year": 2023,
+      "trt": "F0I",
+      "frame_count": 11,
+      "pair_counts": {
+        "24": 8,
+        "48": 6,
+        "72": 6
+      },
+      "total_pairs": 20,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070194_5",
+      "plot_UID": "ESWW0070194",
+      "year": 2023,
+      "trt": "F0I",
+      "frame_count": 14,
+      "pair_counts": {
+        "24": 11,
+        "48": 9,
+        "72": 9
+      },
+      "total_pairs": 29,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070194_6",
+      "plot_UID": "ESWW0070194",
+      "year": 2023,
+      "trt": "F0I",
+      "frame_count": 7,
+      "pair_counts": {
+        "24": 3,
+        "48": 2,
+        "72": 3
+      },
+      "total_pairs": 8,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070194_7",
+      "plot_UID": "ESWW0070194",
+      "year": 2023,
+      "trt": "F0I",
+      "frame_count": 15,
+      "pair_counts": {
+        "24": 10,
+        "48": 7,
+        "72": 8
+      },
+      "total_pairs": 25,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070194_8",
+      "plot_UID": "ESWW0070194",
+      "year": 2023,
+      "trt": "F0I",
+      "frame_count": 14,
+      "pair_counts": {
+        "24": 11,
+        "48": 9,
+        "72": 9
+      },
+      "total_pairs": 29,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070194_9",
+      "plot_UID": "ESWW0070194",
+      "year": 2023,
+      "trt": "F0I",
+      "frame_count": 17,
+      "pair_counts": {
+        "24": 12,
+        "48": 10,
+        "72": 11
+      },
+      "total_pairs": 33,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070202_1",
+      "plot_UID": "ESWW0070202",
+      "year": 2023,
+      "trt": "0F0I",
+      "frame_count": 13,
+      "pair_counts": {
+        "24": 10,
+        "48": 9,
+        "72": 9
+      },
+      "total_pairs": 28,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070202_10",
+      "plot_UID": "ESWW0070202",
+      "year": 2023,
+      "trt": "0F0I",
+      "frame_count": 14,
+      "pair_counts": {
+        "24": 10,
+        "48": 9,
+        "72": 10
+      },
+      "total_pairs": 29,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070202_2",
+      "plot_UID": "ESWW0070202",
+      "year": 2023,
+      "trt": "0F0I",
+      "frame_count": 16,
+      "pair_counts": {
+        "24": 12,
+        "48": 9,
+        "72": 11
+      },
+      "total_pairs": 32,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070202_3",
+      "plot_UID": "ESWW0070202",
+      "year": 2023,
+      "trt": "0F0I",
+      "frame_count": 14,
+      "pair_counts": {
+        "24": 11,
+        "48": 9,
+        "72": 10
+      },
+      "total_pairs": 30,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070202_4",
+      "plot_UID": "ESWW0070202",
+      "year": 2023,
+      "trt": "0F0I",
+      "frame_count": 7,
+      "pair_counts": {
+        "24": 5,
+        "48": 4,
+        "72": 4
+      },
+      "total_pairs": 13,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070202_5",
+      "plot_UID": "ESWW0070202",
+      "year": 2023,
+      "trt": "0F0I",
+      "frame_count": 7,
+      "pair_counts": {
+        "24": 3,
+        "48": 2,
+        "72": 4
+      },
+      "total_pairs": 9,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070202_6",
+      "plot_UID": "ESWW0070202",
+      "year": 2023,
+      "trt": "0F0I",
+      "frame_count": 13,
+      "pair_counts": {
+        "24": 10,
+        "48": 9,
+        "72": 9
+      },
+      "total_pairs": 28,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070202_7",
+      "plot_UID": "ESWW0070202",
+      "year": 2023,
+      "trt": "0F0I",
+      "frame_count": 14,
+      "pair_counts": {
+        "24": 10,
+        "48": 9,
+        "72": 10
+      },
+      "total_pairs": 29,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070202_8",
+      "plot_UID": "ESWW0070202",
+      "year": 2023,
+      "trt": "0F0I",
+      "frame_count": 13,
+      "pair_counts": {
+        "24": 9,
+        "48": 7,
+        "72": 8
+      },
+      "total_pairs": 24,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070202_9",
+      "plot_UID": "ESWW0070202",
+      "year": 2023,
+      "trt": "0F0I",
+      "frame_count": 14,
+      "pair_counts": {
+        "24": 10,
+        "48": 9,
+        "72": 10
+      },
+      "total_pairs": 29,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070232_1",
+      "plot_UID": "ESWW0070232",
+      "year": 2023,
+      "trt": "FI2",
+      "frame_count": 10,
+      "pair_counts": {
+        "24": 7,
+        "48": 5,
+        "72": 5
+      },
+      "total_pairs": 17,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070232_10",
+      "plot_UID": "ESWW0070232",
+      "year": 2023,
+      "trt": "FI2",
+      "frame_count": 16,
+      "pair_counts": {
+        "24": 12,
+        "48": 9,
+        "72": 9
+      },
+      "total_pairs": 30,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070232_2",
+      "plot_UID": "ESWW0070232",
+      "year": 2023,
+      "trt": "FI2",
+      "frame_count": 15,
+      "pair_counts": {
+        "24": 11,
+        "48": 8,
+        "72": 9
+      },
+      "total_pairs": 28,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070232_3",
+      "plot_UID": "ESWW0070232",
+      "year": 2023,
+      "trt": "FI2",
+      "frame_count": 11,
+      "pair_counts": {
+        "24": 8,
+        "48": 6,
+        "72": 6
+      },
+      "total_pairs": 20,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070232_4",
+      "plot_UID": "ESWW0070232",
+      "year": 2023,
+      "trt": "FI2",
+      "frame_count": 10,
+      "pair_counts": {
+        "24": 7,
+        "48": 5,
+        "72": 5
+      },
+      "total_pairs": 17,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070232_5",
+      "plot_UID": "ESWW0070232",
+      "year": 2023,
+      "trt": "FI2",
+      "frame_count": 15,
+      "pair_counts": {
+        "24": 11,
+        "48": 8,
+        "72": 9
+      },
+      "total_pairs": 28,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070232_6",
+      "plot_UID": "ESWW0070232",
+      "year": 2023,
+      "trt": "FI2",
+      "frame_count": 15,
+      "pair_counts": {
+        "24": 10,
+        "48": 8,
+        "72": 10
+      },
+      "total_pairs": 28,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070232_7",
+      "plot_UID": "ESWW0070232",
+      "year": 2023,
+      "trt": "FI2",
+      "frame_count": 10,
+      "pair_counts": {
+        "24": 7,
+        "48": 5,
+        "72": 5
+      },
+      "total_pairs": 17,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070232_8",
+      "plot_UID": "ESWW0070232",
+      "year": 2023,
+      "trt": "FI2",
+      "frame_count": 13,
+      "pair_counts": {
+        "24": 10,
+        "48": 8,
+        "72": 8
+      },
+      "total_pairs": 26,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070232_9",
+      "plot_UID": "ESWW0070232",
+      "year": 2023,
+      "trt": "FI2",
+      "frame_count": 9,
+      "pair_counts": {
+        "24": 6,
+        "48": 4,
+        "72": 5
+      },
+      "total_pairs": 15,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070240_1",
+      "plot_UID": "ESWW0070240",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 15,
+      "pair_counts": {
+        "24": 9,
+        "48": 9,
+        "72": 9
+      },
+      "total_pairs": 27,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070240_10",
+      "plot_UID": "ESWW0070240",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 14,
+      "pair_counts": {
+        "24": 8,
+        "48": 9,
+        "72": 9
+      },
+      "total_pairs": 26,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070240_2",
+      "plot_UID": "ESWW0070240",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 15,
+      "pair_counts": {
+        "24": 9,
+        "48": 10,
+        "72": 9
+      },
+      "total_pairs": 28,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070240_3",
+      "plot_UID": "ESWW0070240",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 14,
+      "pair_counts": {
+        "24": 8,
+        "48": 8,
+        "72": 8
+      },
+      "total_pairs": 24,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070240_4",
+      "plot_UID": "ESWW0070240",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 13,
+      "pair_counts": {
+        "24": 6,
+        "48": 6,
+        "72": 6
+      },
+      "total_pairs": 18,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070240_5",
+      "plot_UID": "ESWW0070240",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 14,
+      "pair_counts": {
+        "24": 8,
+        "48": 9,
+        "72": 9
+      },
+      "total_pairs": 26,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070240_6",
+      "plot_UID": "ESWW0070240",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 14,
+      "pair_counts": {
+        "24": 8,
+        "48": 9,
+        "72": 9
+      },
+      "total_pairs": 26,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070240_7",
+      "plot_UID": "ESWW0070240",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 14,
+      "pair_counts": {
+        "24": 8,
+        "48": 9,
+        "72": 9
+      },
+      "total_pairs": 26,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070240_8",
+      "plot_UID": "ESWW0070240",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 14,
+      "pair_counts": {
+        "24": 8,
+        "48": 9,
+        "72": 9
+      },
+      "total_pairs": 26,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070240_9",
+      "plot_UID": "ESWW0070240",
+      "year": 2023,
+      "trt": "0FI1",
+      "frame_count": 14,
+      "pair_counts": {
+        "24": 8,
+        "48": 9,
+        "72": 9
+      },
+      "total_pairs": 26,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070250_1",
+      "plot_UID": "ESWW0070250",
+      "year": 2023,
+      "trt": "FI2",
+      "frame_count": 7,
+      "pair_counts": {
+        "24": 5,
+        "48": 3,
+        "72": 2
+      },
+      "total_pairs": 10,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070250_10",
+      "plot_UID": "ESWW0070250",
+      "year": 2023,
+      "trt": "FI2",
+      "frame_count": 7,
+      "pair_counts": {
+        "24": 5,
+        "48": 3,
+        "72": 2
+      },
+      "total_pairs": 10,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070250_2",
+      "plot_UID": "ESWW0070250",
+      "year": 2023,
+      "trt": "FI2",
+      "frame_count": 7,
+      "pair_counts": {
+        "24": 5,
+        "48": 3,
+        "72": 2
+      },
+      "total_pairs": 10,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070250_3",
+      "plot_UID": "ESWW0070250",
+      "year": 2023,
+      "trt": "FI2",
+      "frame_count": 7,
+      "pair_counts": {
+        "24": 5,
+        "48": 3,
+        "72": 2
+      },
+      "total_pairs": 10,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070250_4",
+      "plot_UID": "ESWW0070250",
+      "year": 2023,
+      "trt": "FI2",
+      "frame_count": 7,
+      "pair_counts": {
+        "24": 5,
+        "48": 3,
+        "72": 2
+      },
+      "total_pairs": 10,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070250_5",
+      "plot_UID": "ESWW0070250",
+      "year": 2023,
+      "trt": "FI2",
+      "frame_count": 6,
+      "pair_counts": {
+        "24": 3,
+        "48": 3,
+        "72": 2
+      },
+      "total_pairs": 8,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070250_6",
+      "plot_UID": "ESWW0070250",
+      "year": 2023,
+      "trt": "FI2",
+      "frame_count": 7,
+      "pair_counts": {
+        "24": 5,
+        "48": 3,
+        "72": 2
+      },
+      "total_pairs": 10,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070250_7",
+      "plot_UID": "ESWW0070250",
+      "year": 2023,
+      "trt": "FI2",
+      "frame_count": 7,
+      "pair_counts": {
+        "24": 5,
+        "48": 3,
+        "72": 2
+      },
+      "total_pairs": 10,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070250_8",
+      "plot_UID": "ESWW0070250",
+      "year": 2023,
+      "trt": "FI2",
+      "frame_count": 7,
+      "pair_counts": {
+        "24": 5,
+        "48": 3,
+        "72": 2
+      },
+      "total_pairs": 10,
+      "has_any_pair": true
+    },
+    {
+      "leaf_UID": "ESWW0070250_9",
+      "plot_UID": "ESWW0070250",
+      "year": 2023,
+      "trt": "FI2",
+      "frame_count": 6,
+      "pair_counts": {
+        "24": 4,
+        "48": 2,
+        "72": 2
+      },
+      "total_pairs": 8,
+      "has_any_pair": true
+    }
+  ]
+}
