@@ -1,0 +1,15 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.6, pytest-9.1.1, pluggy-1.7.0 -- C:\Users\nguye\Documents\Research-environment\.venv\Scripts\python.exe
+rootdir: C:\Users\nguye\Documents\phuonganh-Context-Aware-Edge-AIoT-Plant-Pathology
+collecting ... collected 8 items
+
+tests/test_splits.py::test_sha256_plot_stratification_and_round_rule PASSED [ 12%]
+tests/test_splits.py::test_retains_zero_pair_leaves_in_manifest PASSED   [ 25%]
+tests/test_splits.py::test_pair_matching_reuses_closest_and_earlier_tie_break PASSED [ 37%]
+tests/test_splits.py::test_reproducibility_invariant_to_row_order PASSED [ 50%]
+tests/test_splits.py::test_write_split_manifests_roundtrip PASSED        [ 62%]
+tests/test_splits.py::test_validation_guards PASSED                      [ 75%]
+tests/test_splits.py::test_committed_manifests_counts_leakage_and_provenance PASSED [ 87%]
+tests/test_splits.py::test_real_rds_reproduces_committed_manifests PASSED [100%]
+
+============================== 8 passed in 4.36s ==============================
